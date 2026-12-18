@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Softscape Deco — Katalog perabotan, hiasan ruang, perlengkapan dapur, dan aroma rumah bergaya Lembah Angin. Cari produk dan pesan langsung via WhatsApp.">
+<meta name="description" content="Softscape Deco — Katalog perabotan, hiasan ruang, perlengkapan dapur, dan aroma rumah pilihan. Cari produk dan pesan langsung via WhatsApp.">
 <title>Softscape Deco · Katalog Dekorasi &amp; Rumah Hangat</title>
 <link rel="icon" type="image/svg+xml" href="./assets/logo-softscape.svg">
 <link rel="icon" type="image/png" sizes="64x64" href="./assets/favicon-softscape.png">
@@ -16,19 +16,19 @@
 // Animasi selalu aktif pada kunjungan pertama; hanya tombol angin yang menyimpan 'reduced'.
 (function(){
   try {
-    var savedTheme = localStorage.getItem('lembah-theme');
+    var savedTheme = localStorage.getItem('softscape-theme');
     if (savedTheme === 'dark') document.documentElement.classList.add('dark');
-    if (localStorage.getItem('lembah-motion-v2') === 'reduced') {
+    if (localStorage.getItem('softscape-motion-v2') === 'reduced') {
       document.documentElement.classList.remove('full-motion');
     }
     var urlLang = new URLSearchParams(location.search).get('lang');
-    var lang = urlLang === 'en' || urlLang === 'id' ? urlLang : localStorage.getItem('lembah-lang');
+    var lang = urlLang === 'en' || urlLang === 'id' ? urlLang : localStorage.getItem('softscape-lang');
     if (lang === 'en') document.documentElement.lang = 'en';
   } catch (e) {}
 })();
 </script>
 <style>
-/* Token Lembah Angin — selaras dengan portofolio index.html */
+/* Token desain Softscape Deco */
 :root {
   --paper: #fff9eb;
   --vellum: #fff9e9;
@@ -260,7 +260,7 @@ button {
   pointer-events: none;
   overflow: hidden;
 }
-/* Layer 1: Langit & Lembah jauh — animasi GPU transform agar tepi kanan tidak pernah terbuka */
+/* Layer 1: Langit & bukit jauh — animasi GPU transform agar tepi kanan tidak pernah terbuka */
 .hero-layer-sky {
   position: absolute;
   inset: -8% -8%;
@@ -282,7 +282,7 @@ button {
   pointer-events: none;
   background: linear-gradient(95deg, var(--vellum) 0%, color-mix(in srgb, var(--vellum) 96%, transparent) 38%, color-mix(in srgb, var(--vellum) 56%, transparent) 58%, transparent 82%);
 }
-/* Langit malam: gradasi senja nila, bulan, kabut cakrawala, dan siluet lembah samar */
+/* Langit malam: gradasi senja nila, bulan, kabut cakrawala, dan siluet bukit samar */
 :root.dark .hero-layer-sky {
   background:
     linear-gradient(0deg, #f3d9a21f 0%, transparent 26%),
@@ -395,22 +395,65 @@ button {
   cursor: pointer;
   transition: left var(--travel, 0ms) cubic-bezier(0.45, 0.05, 0.55, 0.95);
 }
-.duck-flip { transition: transform 180ms var(--ease-out); }
-.duck-flip.is-left { transform: scaleX(-1); }
-.duck-hop { transform-origin: 50% 100%; }
-.hero-layer-duck {
-  display: block;
-  width: 100%;
-  height: auto;
-  transform-origin: 50% 92%;
-  filter: drop-shadow(0 6px 10px #182d2324);
+.duck-runner { perspective: 520px; }
+.duck-shadow {
+  position: absolute;
+  left: 16%;
+  right: 16%;
+  bottom: -4px;
+  height: 12px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #3a240e55, transparent);
+  pointer-events: none;
 }
-.full-motion .hero-layer-duck {
-  animation: duckIdle 1.7s ease-in-out infinite alternate;
+:root.dark .duck-shadow { background: radial-gradient(closest-side, #00000088, transparent); }
+/* Rig 3D: rotateY dengan kurva-S, lapisan oker di antara muka depan & belakang */
+.duck-flip {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 380ms cubic-bezier(0.65, 0, 0.35, 1);
 }
+.duck-flip.is-left { transform: rotateY(180deg); }
+.duck-hop,
+.duck-body { position: relative; transform-style: preserve-3d; transform-origin: 50% 100%; }
+.full-motion .duck-body { animation: duckIdle 1.7s ease-in-out infinite alternate; }
 @keyframes duckIdle {
   from { transform: translateY(0) rotate(-2deg) scale(1, 1); }
   to { transform: translateY(-4px) rotate(2.5deg) scale(0.98, 1.03); }
+}
+.duck-face {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: translateZ(5px);
+}
+/* Muka belakang sudah dicerminkan, jadi setelah putaran 180 derajat kacamata & pot tidak terbalik */
+.duck-face.duck-back {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(180deg) translateZ(5px) scaleX(-1);
+}
+.duck-core {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: auto;
+  transform: translateZ(var(--z, 0));
+  filter: brightness(0.7) sepia(0.85) saturate(2.6) hue-rotate(-14deg);
+}
+.duck-spine {
+  position: absolute;
+  left: 50%;
+  top: 16%;
+  bottom: 6%;
+  width: 10px;
+  margin-left: -5px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #b9781a, #f3c64a 50%, #b9781a);
+  transform: rotateY(90deg);
 }
 .duck-bubble {
   position: absolute;
@@ -562,6 +605,9 @@ button {
   margin: calc(var(--fs, 14px) / -2) 0 0 calc(var(--fs, 14px) / -2);
 }
 .fx-bit svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.fx-note { font: 700 calc(var(--fs, 14px) + 4px)/1 var(--serif); color: #d99024; text-shadow: 0 1px 0 #fff6; }
+.fx-mote, .fx-firefly { border-radius: 50%; background: radial-gradient(circle, #fff5c4 0 30%, #f5c265aa 55%, transparent 72%); box-shadow: 0 0 10px #f5c26599; }
+.fx-ring { border-radius: 50%; border: 2px solid currentColor; color: #f5c265; }
 .fx-puff {
   border-radius: 50%;
   background: radial-gradient(circle, #fffaf0 0%, #fffaf0aa 45%, transparent 72%);
@@ -902,11 +948,27 @@ button {
   border-radius: 18px;
   padding: 10px;
   box-shadow: var(--shadow-sm);
+  transform-origin: 50% 100%;
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--lift, 0px));
   transition: transform 220ms var(--ease-out), box-shadow 220ms var(--ease-out), border-color 220ms var(--ease-out);
 }
+/* Kilau kertas hangat mengikuti kursor saat kartu dimiringkan 2.5D */
+.product-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(circle at var(--mx, 50%) var(--my, 0%), #fff8e2 0%, transparent 58%);
+  opacity: 0;
+  transition: opacity 200ms var(--ease-out);
+}
+.product-card.tilting { transition-duration: 90ms, 220ms, 220ms; }
+.product-card.tilting::after { opacity: 0.4; }
+:root.dark .product-card.tilting::after { opacity: 0.12; }
 @media (hover: hover) {
   .product-card:hover {
-    transform: translateY(-4px);
+    --lift: -4px;
     box-shadow: var(--shadow-md);
     border-color: color-mix(in srgb, var(--green) 45%, var(--page-edge));
   }
@@ -952,13 +1014,14 @@ button {
 .img-fallback svg { width: min(46%, 120px); height: auto; }
 
 /* Kartu masuk sekali saat data tiba; menyaring tetap instan */
+/* Buku pop-up: kartu berdiri dari lipatan bawah saat data tiba */
 .full-motion .product-grid.is-entering .product-card {
-  animation: cardEnter 320ms var(--ease-out) both;
+  animation: cardEnter 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
   animation-delay: calc(var(--i, 0) * 45ms);
 }
 @keyframes cardEnter {
-  from { opacity: 0; transform: translateY(12px); }
-  to { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; transform: perspective(1100px) rotateX(-16deg); }
+  to { opacity: 1; transform: perspective(1100px) rotateX(0deg); }
 }
 @media (hover: hover) {
   .product-card:hover .card-media img { transform: scale(1.04); }
@@ -1201,9 +1264,10 @@ button {
 }
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 @keyframes modalEnter {
-  from { opacity: 0; transform: translateY(10px) scale(0.98); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
+  from { opacity: 0; transform: perspective(1100px) rotateX(-16deg) translateY(10px); }
+  to { opacity: 1; transform: perspective(1100px) rotateX(0deg) translateY(0); }
 }
+.modal-panel { transform-origin: 50% 100%; }
 
 .modal-close {
   position: absolute;
@@ -1507,10 +1571,10 @@ html:not(.full-motion) *::after {
     const USD_TO_IDR = 16000;
     const CATEGORIES = [
       { slug: 'all', label: 'Semua' },
-      { slug: 'home-decoration', label: 'Hiasan Ruang' },
-      { slug: 'furniture', label: 'Perabotan Kayu' },
-      { slug: 'kitchen-accessories', label: 'Dapur & Seduh' },
-      { slug: 'fragrances', label: 'Aroma Ruang' }
+      { slug: 'home-decoration', label: 'Home Decor' },
+      { slug: 'furniture', label: 'Wood Furniture' },
+      { slug: 'kitchen-accessories', label: 'Kitchen & Brew' },
+      { slug: 'fragrances', label: 'Home Fragrances' }
     ];
     const CATEGORY_MAP = Object.fromEntries(CATEGORIES.map(c => [c.slug, c.label]));
     const toIdr = (usd) => {
@@ -1588,10 +1652,9 @@ html:not(.full-motion) *::after {
   const API = window.SoftscapeAPI || createFallbackApi();
   const { CATEGORIES, CATEGORY_MAP, toIdr, buildWhatsAppUrl, fetchCatalog, filterAndSortProducts, readUrlState, writeUrlState } = API;
   const CATEGORY_EN = { all: 'All', 'home-decoration': 'Home Decor', furniture: 'Wood Furniture', 'kitchen-accessories': 'Kitchen & Brew', fragrances: 'Home Fragrances' };
-  const getCategories = (lang) => (API.getCategories ? API.getCategories(lang)
-    : CATEGORIES.map(c => ({ slug: c.slug, label: lang === 'en' ? CATEGORY_EN[c.slug] : c.label })));
-  const categoryLabel = (slug, lang) => (API.getCategoryLabel ? API.getCategoryLabel(slug, lang)
-    : (lang === 'en' ? CATEGORY_EN[slug] : CATEGORY_MAP[slug]) || slug);
+  const getCategories = (lang) => CATEGORIES.map(c => ({ slug: c.slug, label: categoryLabel(c.slug, lang) }));
+  // Tag kategori item selalu berbahasa Inggris; hanya pill "semua" yang mengikuti bahasa aktif.
+  const categoryLabel = (slug, lang) => (slug === 'all' ? (lang === 'en' ? 'All' : 'Semua') : CATEGORY_EN[slug] || slug);
   const localize = (p, lang) => (p && API.localizeProduct ? API.localizeProduct(p, lang) : p);
   const fetchProductById = API.fetchProductById || (() => Promise.resolve(null));
 
@@ -1632,42 +1695,78 @@ html:not(.full-motion) *::after {
   const FX_SVG = {
     leaf: '<svg viewBox="0 0 40 22"><path d="M1 21Q4-6 39 2 25 26 1 21" fill="#8aa45e"/><path d="M0 21Q11 12 32 5" stroke="#3c5633" stroke-width="1.4" fill="none"/></svg>',
     spark: '<svg viewBox="0 0 20 20"><path d="M10 0c1 6 4 9 10 10-6 1-9 4-10 10-1-6-4-9-10-10 6-1 9-4 10-10Z" fill="#f5c451"/></svg>',
-    drop: '<svg viewBox="0 0 14 20"><path d="M7 0C9 6 14 10 14 13.5A7 7 0 0 1 0 13.5C0 10 5 6 7 0Z" fill="#a8d8e8"/></svg>'
+    drop: '<svg viewBox="0 0 14 20"><path d="M7 0C9 6 14 10 14 13.5A7 7 0 0 1 0 13.5C0 10 5 6 7 0Z" fill="#a8d8e8"/></svg>',
+    heart: '<svg viewBox="0 0 20 18"><path d="M10 17S1 11.4 1 5.6A4.6 4.6 0 0 1 10 3.7a4.6 4.6 0 0 1 9 1.9C19 11.4 10 17 10 17Z" fill="#ef7f8e"/></svg>',
+    heartSteam: '<svg viewBox="0 0 20 18"><path d="M10 17S1 11.4 1 5.6A4.6 4.6 0 0 1 10 3.7a4.6 4.6 0 0 1 9 1.9C19 11.4 10 17 10 17Z" fill="#fff7ea" opacity=".9"/></svg>',
+    petal: '<svg viewBox="0 0 20 12"><ellipse cx="10" cy="6" rx="9" ry="4.6" fill="#f2b49b"/><path d="M2 6h15" stroke="#d98a6e" stroke-width="1"/></svg>',
+    feather: '<svg viewBox="0 0 12 26"><path d="M6 25C1 17 1 7 6 1c5 6 5 16 0 24Z" fill="#f4cf5c"/><path d="M6 25V4" stroke="#c99627" stroke-width="1"/></svg>'
   };
+  const FX_MOTION = { leaf: 'pop', drop: 'pop', spark: 'pop', heart: 'rise', heartSteam: 'rise', petal: 'drift', note: 'rise',
+    puff: 'rise', mote: 'drift', feather: 'fall', leafdrop: 'fall', leafwind: 'wind', ring: 'ring', firefly: 'orbit' };
 
   // Partikel sekali jalan untuk reaksi properti; dihapus otomatis setelah selesai.
-  function burst(container, xp, yp, kind, n) {
+  function burst(container, xp, yp, kind, n, opts) {
     if (!container || !container.animate) return;
+    const o = opts || {};
+    const motion = FX_MOTION[kind] || 'pop';
     for (let i = 0; i < n; i++) {
       const bit = document.createElement('span');
-      const isLeaf = kind === 'leaf' || kind === 'leafdrop';
-      bit.className = 'fx-bit' + (kind === 'puff' ? ' fx-puff' : '');
+      bit.className = 'fx-bit fx-' + kind;
       bit.style.left = xp + '%';
       bit.style.top = yp + '%';
-      const size = kind === 'puff' ? 26 + Math.random() * 24 : kind === 'spark' ? 9 + Math.random() * 9 : 12 + Math.random() * 9;
+      const size = o.size || (kind === 'puff' ? 26 + Math.random() * 24 : kind === 'ring' ? 46 : kind === 'mote' || kind === 'firefly' ? 7 + Math.random() * 4 : kind === 'spark' ? 9 + Math.random() * 9 : 12 + Math.random() * 9);
       bit.style.setProperty('--fs', size.toFixed(1) + 'px');
-      if (kind !== 'puff') bit.innerHTML = FX_SVG[isLeaf ? 'leaf' : kind];
+      if (o.color) bit.style.color = o.color;
+      if (kind === 'note') bit.textContent = i % 2 ? '♫' : '♪';
+      else if (FX_SVG[kind === 'leafdrop' || kind === 'leafwind' ? 'leaf' : kind]) bit.innerHTML = FX_SVG[kind === 'leafdrop' || kind === 'leafwind' ? 'leaf' : kind];
       container.appendChild(bit);
-      const spread = (Math.random() - 0.5);
+      const spread = Math.random() - 0.5;
       let frames;
-      let duration = 900;
-      if (kind === 'leafdrop') {
-        const sway = 18 + Math.random() * 22;
+      let duration = 950;
+      if (motion === 'fall') {
+        const sway = 16 + Math.random() * 22;
         frames = [
           { transform: 'translate(0, 0) rotate(0deg)', opacity: 0 },
           { offset: 0.12, opacity: 1 },
-          { offset: 0.4, transform: 'translate(' + sway + 'px, 46px) rotate(70deg)' },
-          { offset: 0.7, transform: 'translate(' + (-sway) + 'px, 92px) rotate(-30deg)', opacity: 1 },
-          { transform: 'translate(' + (sway * 0.5) + 'px, 140px) rotate(40deg)', opacity: 0 }
+          { offset: 0.4, transform: 'translate(' + sway + 'px, 44px) rotate(70deg)' },
+          { offset: 0.7, transform: 'translate(' + (-sway) + 'px, 88px) rotate(-30deg)', opacity: 1 },
+          { transform: 'translate(' + (sway * 0.5) + 'px, 134px) rotate(40deg)', opacity: 0 }
         ];
-        duration = 1700 + Math.random() * 500;
-      } else if (kind === 'puff') {
+        duration = 1600 + Math.random() * 600;
+      } else if (motion === 'wind') {
+        const dist = 150 + Math.random() * 120;
+        frames = [
+          { transform: 'translate(0, 0) rotate(0deg)', opacity: 0 },
+          { offset: 0.15, opacity: 1 },
+          { offset: 0.5, transform: 'translate(' + (-dist * 0.5) + 'px, ' + (spread * 50 - 14) + 'px) rotate(200deg)' },
+          { transform: 'translate(' + (-dist) + 'px, ' + (spread * 70 + 10) + 'px) rotate(420deg)', opacity: 0 }
+        ];
+        duration = 1500 + Math.random() * 500;
+      } else if (motion === 'rise' || motion === 'drift') {
+        const up = motion === 'drift' ? 50 + Math.random() * 50 : 60 + Math.random() * 45;
+        const sway = spread * (motion === 'drift' ? 70 : 40);
         frames = [
           { transform: 'translate(0, 0) scale(0.5)', opacity: 0 },
-          { offset: 0.2, opacity: 0.9 },
-          { transform: 'translate(' + (spread * 40) + 'px, ' + (-70 - Math.random() * 40) + 'px) scale(1.7)', opacity: 0 }
+          { offset: 0.2, opacity: kind === 'puff' ? 0.9 : 1 },
+          { offset: 0.6, transform: 'translate(' + (sway * 0.6) + 'px, ' + (-up * 0.6) + 'px) scale(1) rotate(' + (spread * 40) + 'deg)' },
+          { transform: 'translate(' + sway + 'px, ' + (-up) + 'px) scale(' + (kind === 'puff' ? 1.7 : 0.9) + ') rotate(' + (spread * 80) + 'deg)', opacity: 0 }
         ];
-        duration = 1300 + Math.random() * 400;
+        duration = (motion === 'drift' ? 1700 : 1300) + Math.random() * 500;
+      } else if (motion === 'ring') {
+        frames = [
+          { transform: 'scale(0.25)', opacity: 0 },
+          { offset: 0.15, opacity: 0.9 },
+          { transform: 'scale(' + (o.grow || 2.2) + ')', opacity: 0 }
+        ];
+        duration = o.duration || 1100;
+      } else if (motion === 'orbit') {
+        const r = 34 + Math.random() * 16;
+        const a0 = (i / n) * Math.PI * 2;
+        frames = Array.from({ length: 9 }, (_, k) => {
+          const a = a0 + (k / 8) * Math.PI * 2;
+          return { transform: 'translate(' + (Math.cos(a) * r).toFixed(1) + 'px, ' + (Math.sin(a) * r * 0.6).toFixed(1) + 'px)', opacity: k === 0 || k === 8 ? 0 : 1 };
+        });
+        duration = 1800;
       } else {
         const ang = -Math.PI / 2 + spread * 2.6;
         const dist = 36 + Math.random() * 34;
@@ -1682,7 +1781,7 @@ html:not(.full-motion) *::after {
         ];
         duration = kind === 'spark' ? 750 : 1000;
       }
-      const anim = bit.animate(frames, { duration, delay: i * 28, easing: 'cubic-bezier(0.2, 0, 0, 1)', fill: 'both' });
+      const anim = bit.animate(frames, { duration, delay: (o.stagger || 28) * i, easing: 'cubic-bezier(0.2, 0, 0, 1)', fill: 'both' });
       anim.onfinish = () => bit.remove();
     }
   }
@@ -1714,13 +1813,13 @@ html:not(.full-motion) *::after {
   const STRINGS = {
     id: {
       docTitle: 'Softscape Deco · Katalog Dekorasi & Rumah Hangat',
-      brandSub: 'Katalog Rumah & Dekorasi Lembah Angin',
+      brandSub: 'Katalog Rumah & Dekorasi Pilihan',
       portfolio: 'Portofolio', portfolioTitle: 'Kembali ke Portofolio Renaldi',
       motionOff: 'Kurangi animasi', motionOn: 'Aktifkan animasi penuh',
       toastMotionOn: 'Animasi penuh diaktifkan', toastMotionOff: 'Animasi dikurangi',
       toLight: 'Ganti ke mode terang', toDark: 'Ganti ke mode malam',
       langGroup: 'Pilih bahasa', heroLabel: 'Pengantar Softscape Deco',
-      kicker: 'Dari Lembah Angin ke ruang Anda',
+      kicker: 'Sentuhan hangat untuk setiap sudut ruang',
       title: 'Katalog Dekorasi & Dapur Hangat',
       desc: 'Temukan hiasan ruang, perabotan kayu, perlengkapan seduh, dan aroma rumah dalam satu halaman. Harga tampil dalam Rupiah dan pesanan langsung masuk ke draf WhatsApp.',
       metaCount: (n) => n + ' koleksi siap dipesan', metaLoading: 'Menyiapkan katalog...', metaError: 'Katalog belum termuat',
@@ -1748,7 +1847,7 @@ html:not(.full-motion) *::after {
       emptyMatch: (parts) => 'Tidak ada produk yang cocok dengan ' + parts + '. Coba kata lain atau reset filter.',
       resetFilters: 'Reset semua filter',
       outOfStock: 'Stok habis', low: (n) => 'Sisa ' + n, stockN: (n) => 'Stok ' + n, soldOut: 'Habis',
-      brandFallback: 'Softscape Kurasi', rating: (r) => r.toFixed(1).replace('.', ','),
+      brandFallback: 'Softscape Curated', rating: (r) => r.toFixed(1).replace('.', ','),
       ratingAria: (r) => 'Rating ' + r + ' dari 5',
       orderWa: 'Pesan WA', orderAria: (t) => 'Pesan ' + t + ' via WhatsApp', detailAria: (t) => 'Lihat detail ' + t,
       close: 'Tutup detail produk', photo: (n) => 'Lihat foto ' + n,
@@ -1760,20 +1859,23 @@ html:not(.full-motion) *::after {
       footer: '© Softscape Deco. Studi kasus katalog oleh Renaldi Bagas Raditya', footerBack: 'Kembali ke Portofolio', toTop: 'Ke atas',
       photoMissing: 'Foto produk belum tersedia',
       duck: {
-        basket: 'Keranjangnya goyang!', vases: 'Pakisnya segar sekali!', lamp: 'Lampunya hangat!',
-        lampOn: 'Lenteranya terang benderang!', lampOff: 'Kembali temaram.',
-        teapot: 'Tehnya masih mengepul!', vines: 'Wush, sulurnya berayun!', duck: 'Kwek! Halo!'
+        basket: ['Ada yang mengintip dari keranjang!', 'Pop! Kelopak bunga kering beterbangan.', 'Keranjangnya bergoyang lalu tenang lagi.'],
+        vases: ['Siram sedikit, pakis makin segar!', 'Serbuk sari keemasan melayang...', 'Hatsyi!'],
+        lamp: ['Mode lentera: terang benderang!', 'Cahayanya berkelip seperti lilin.', 'Lingkar cahaya hangat, lalu temaram.'],
+        teapot: ['Tuang teh untukmu!', 'Ciiit! Ketelnya bersiul!', 'Hangatnya sampai ke sayap.'],
+        vines: ['Wush, sulurnya berayun lebar!', 'Hap! Hampir kena talinya.', 'Angin sepoi lewat panggung.'],
+        duck: ['Kwek! Lihat putaranku!', 'Ehehe, malu nih...', 'Zum-zum! Ayo main!']
       }
     },
     en: {
       docTitle: 'Softscape Deco · Warm Home & Decor Catalogue',
-      brandSub: 'Lembah Angin Home & Decor Catalogue',
+      brandSub: 'Curated Home & Living Catalogue',
       portfolio: 'Portfolio', portfolioTitle: "Back to Renaldi's portfolio",
       motionOff: 'Reduce motion', motionOn: 'Turn on full motion',
       toastMotionOn: 'Full motion on', toastMotionOff: 'Motion reduced',
       toLight: 'Switch to light mode', toDark: 'Switch to night mode',
       langGroup: 'Choose language', heroLabel: 'Softscape Deco introduction',
-      kicker: 'From Lembah Angin to your home',
+      kicker: 'Warmth crafted for every corner of home',
       title: 'Warm Decor & Kitchen Catalogue',
       desc: 'Find room accents, wooden furniture, brewing gear, and home fragrances on one page. Prices are shown in Rupiah, and every order opens a ready-to-send WhatsApp draft.',
       metaCount: (n) => n + ' pieces ready to order', metaLoading: 'Preparing the catalogue...', metaError: "Catalogue hasn't loaded yet",
@@ -1813,9 +1915,12 @@ html:not(.full-motion) *::after {
       footer: '© Softscape Deco. Catalogue case study by Renaldi Bagas Raditya', footerBack: 'Back to Portfolio', toTop: 'Back to top',
       photoMissing: 'Product photo unavailable',
       duck: {
-        basket: "The basket's wobbling!", vases: 'Such a fresh fern!', lamp: 'What a cosy lamp!',
-        lampOn: 'Lantern mode: so bright!', lampOff: 'Back to a soft glow.',
-        teapot: 'The tea is still steaming!', vines: 'Whoosh, the ivy swings!', duck: 'Quack! Hello!'
+        basket: ['Someone peeked out of the basket!', 'Pop! Dried petals everywhere.', 'A little rock, then it settles.'],
+        vases: ['A little water, a happier fern!', 'Golden pollen drifting up...', 'Achoo!'],
+        lamp: ['Lantern mode: so bright!', 'Flickering like a candle.', 'A warm halo, then a soft glow.'],
+        teapot: ['Pouring you a cup!', 'Wheee! The kettle is whistling!', 'Warming my wings by the cup.'],
+        vines: ['Whoosh, a wide swing!', 'Hop! Almost caught the rope.', 'A breeze sweeps across the stage.'],
+        duck: ['Quack! Watch me twirl!', 'Hehe, a little shy...', "Zoom-zoom! Let's play!"]
       }
     }
   };
@@ -2119,7 +2224,7 @@ html:not(.full-motion) *::after {
       // Hanya ?lang= yang eksplisit di URL mengalahkan pilihan tersimpan.
       const urlLang = new URLSearchParams(window.location.search).get('lang');
       if (urlLang === 'en' || urlLang === 'id') return urlLang;
-      try { return localStorage.getItem('lembah-lang') === 'en' ? 'en' : 'id'; } catch (e) { return 'id'; }
+      try { return localStorage.getItem('softscape-lang') === 'en' ? 'en' : 'id'; } catch (e) { return 'id'; }
     });
     const t = STRINGS[lang];
     const langRef = useRef(lang);
@@ -2159,81 +2264,206 @@ html:not(.full-motion) *::after {
     const [bubble, setBubble] = useState(null);
     const fullMotionRef = useRef(fullMotion);
     fullMotionRef.current = fullMotion;
-    const lampBrightRef = useRef(false);
     const duckRef = useRef(null);
     const duckFlipRef = useRef(null);
     const duckHopRef = useRef(null);
+    const duckBodyRef = useRef(null);
+    const duckFaceRefs = useRef([]);
+    const duckShadowRef = useRef(null);
+    const lampGlowRef = useRef(null);
     const fxRef = useRef(null);
     const vinesImgRef = useRef(null);
     const vinesFxRef = useRef(null);
     const steamRefs = useRef([]);
     const propEls = useRef({});
     const hoverTimer = useRef(0);
-    const duckState = useRef({ x: STOPS.basket.x, busy: false, queued: null, lastUser: 0, lastReact: { target: '', at: 0 } });
+    const variantIdx = useRef({});
+    const duckState = useRef({ x: STOPS.basket.x, left: false, busy: false, queued: null, lastUser: 0, lastReact: { target: '', at: 0 } });
+
+    // Bayangan kontak tetap di papan meja dan mengecil saat bebek di udara.
+    const shadowPulse = useCallback((ms, iterations) => {
+      const sh = duckShadowRef.current;
+      if (sh && sh.animate) sh.animate([
+        { transform: 'scale(1)', opacity: 1 },
+        { offset: 0.5, transform: 'scale(0.58)', opacity: 0.5 },
+        { transform: 'scale(1)', opacity: 1 }
+      ], { duration: ms, iterations: iterations || 1, easing: 'ease-in-out' });
+    }, []);
+
+    // Putaran 3D bervolume: rig rotateY 0<->180 (transisi CSS 380ms) + lompatan kecil, pitch, banking, kilau cahaya.
+    const turnDuck = useCallback((left) => {
+      const st = duckState.current;
+      const flip = duckFlipRef.current;
+      if (!flip || st.left === left) return;
+      st.left = left;
+      flip.classList.toggle('is-left', left);
+      if (!fullMotionRef.current) return;
+      const body = duckBodyRef.current;
+      if (body && body.animate) body.animate([
+        { transform: 'translateY(0) rotateX(0deg) rotateZ(0deg)' },
+        { offset: 0.5, transform: 'translateY(-10px) rotateX(8deg) rotateZ(' + (left ? -6 : 6) + 'deg)' },
+        { transform: 'translateY(0) rotateX(0deg) rotateZ(0deg)' }
+      ], { duration: 380, easing: 'cubic-bezier(0.65, 0, 0.35, 1)' });
+      duckFaceRefs.current.forEach(f => f && f.animate && f.animate([
+        { filter: 'brightness(1)' }, { offset: 0.45, filter: 'brightness(1.22) saturate(1.1)' }, { filter: 'brightness(1)' }
+      ], { duration: 380 }));
+      shadowPulse(380);
+      burst(fxRef.current, st.x / TABLE_W * 100, 66, 'feather', 3);
+    }, [shadowPulse]);
 
     const react = useCallback((target, mode) => {
       const motion = fullMotionRef.current;
       const st = duckState.current;
       st.lastReact = { target, at: Date.now() };
-      const lines = STRINGS[langRef.current].duck;
-      let say = lines[target];
-      if (target === 'lamp' && mode === 'click') {
-        const next = !lampBrightRef.current;
-        lampBrightRef.current = next;
-        setLampBright(next);
-        say = next ? lines.lampOn : lines.lampOff;
-      }
-      setBubble({ text: say, key: Date.now() });
+      // Tiga varian per target, bergiliran sehingga tidak pernah sama dua kali berturut-turut.
+      const v = variantIdx.current[target] || 0;
+      variantIdx.current[target] = (v + 1) % 3;
+      setBubble({ text: STRINGS[langRef.current].duck[target][v], key: Date.now() });
+      if (target === 'lamp' && v !== 1) setLampBright(v === 0);
       if (!motion) return;
       const el = propEls.current;
       const fx = fxRef.current;
       const hop = duckHopRef.current;
-      const jump = (lift, ms) => hop && hop.animate([
-        { transform: 'translateY(0) scale(1.12, 0.86)' },
-        { offset: 0.3, transform: 'translateY(' + (-lift * 0.85) + '%) scale(0.9, 1.12)' },
-        { offset: 0.55, transform: 'translateY(' + (-lift) + '%) scale(1, 1) rotate(-8deg)' },
-        { offset: 0.86, transform: 'translateY(0) scale(1.14, 0.84)' },
-        { transform: 'translateY(0) scale(1, 1)' }
-      ], { duration: ms, easing: 'ease-out' });
-      if (target === 'basket') {
-        wobble(el.basket, 9, 760);
-        burst(fx, 22.3, 44, 'leaf', 8);
-      } else if (target === 'vases') {
-        wobble(el.vases, 5, 560);
-        swing(el.fern, 14, 1000);
-        burst(fx, 46.5, 40, 'drop', 7);
-        burst(fx, 44, 34, 'spark', 4);
-      } else if (target === 'lamp') {
-        wobble(el.lamp, 3, 480);
-        burst(fx, 58, 24, 'spark', 12);
-      } else if (target === 'teapot') {
-        wobble(el.teapot, 7, 680);
-        steamRefs.current.forEach(s => s && s.animate([
-          { transform: 'scale(1)', opacity: 0.55 },
-          { offset: 0.3, transform: 'translateY(-14%) scale(1.5)', opacity: 1 },
-          { transform: 'scale(1)', opacity: 0.55 }
-        ], { duration: 1500, easing: 'ease-out' }));
-        burst(fx, 62.5, 50, 'puff', 6);
-        burst(fx, 85, 66, 'puff', 4);
-      } else if (target === 'vines') {
-        swing(vinesImgRef.current, 8, 1600);
-        jump(48, 720);
-        burst(vinesFxRef.current, 50, 72, 'leafdrop', 7);
-      } else if (target === 'duck') {
-        jump(60, 760);
-        burst(fx, st.x / TABLE_W * 100, 36, 'spark', 7);
-      }
-    }, []);
+      const body = duckBodyRef.current;
+      const dx = st.x / TABLE_W * 100;
+      const anim = (node, frames, opts) => node && node.animate && node.animate(frames, opts);
+      const jump = (lift, ms, iterations) => {
+        anim(hop, [
+          { transform: 'translateY(0) scale(1.12, 0.86)' },
+          { offset: 0.3, transform: 'translateY(' + (-lift * 0.85) + '%) scale(0.9, 1.12)' },
+          { offset: 0.55, transform: 'translateY(' + (-lift) + '%) scale(1, 1)' },
+          { offset: 0.86, transform: 'translateY(0) scale(1.14, 0.84)' },
+          { transform: 'translateY(0) scale(1, 1)' }
+        ], { duration: ms, iterations: iterations || 1, easing: 'ease-out' });
+        shadowPulse(ms, iterations);
+      };
+      const steamBoost = () => steamRefs.current.forEach(sv => anim(sv, [
+        { transform: 'scale(1)', opacity: 0.55 },
+        { offset: 0.3, transform: 'translateY(-14%) scale(1.5)', opacity: 1 },
+        { transform: 'scale(1)', opacity: 0.55 }
+      ], { duration: 1500, easing: 'ease-out' }));
 
-    // mode: 'click' | 'hover' | 'auto'. Hanya klik yang menyalakan/mematikan lampu.
+      if (target === 'duck') {
+        if (v === 0) {
+          jump(48, 420, 2);
+          anim(body, [{ transform: 'rotateY(0deg)' }, { transform: 'rotateY(360deg)' }], { duration: 840, easing: 'cubic-bezier(0.65, 0, 0.35, 1)' });
+          burst(fx, dx, 30, 'note', 5, { color: '#d99024', stagger: 90 });
+        } else if (v === 1) {
+          anim(body, [
+            { transform: 'rotate(0deg)' },
+            { offset: 0.3, transform: 'rotate(-14deg) translateY(2px) scale(1.02, 0.97)' },
+            { offset: 0.7, transform: 'rotate(-10deg) scale(1.02, 0.97)' },
+            { transform: 'rotate(0deg)' }
+          ], { duration: 1000, easing: 'ease-in-out' });
+          burst(fx, dx, 34, 'heart', 5, { stagger: 110 });
+        } else {
+          anim(hop, [
+            { transform: 'translate(0, 0)' },
+            { offset: 0.2, transform: 'translate(-16%, -12%)' },
+            { offset: 0.4, transform: 'translate(0, 0) scale(1.08, 0.92)' },
+            { offset: 0.6, transform: 'translate(16%, -12%)' },
+            { offset: 0.8, transform: 'translate(0, 0) scale(1.08, 0.92)' },
+            { transform: 'translate(0, 0)' }
+          ], { duration: 820, easing: 'ease-in-out' });
+          shadowPulse(410, 2);
+          burst(fx, dx, 62, 'feather', 5);
+        }
+      } else if (target === 'basket') {
+        if (v === 0) {
+          wobble(el.basket, 9, 760);
+          burst(fx, 22.3, 44, 'leaf', 8);
+        } else if (v === 1) {
+          anim(el.basket, [
+            { transform: 'scale(1, 1)' },
+            { offset: 0.25, transform: 'scale(0.96, 1.12)' },
+            { offset: 0.5, transform: 'scale(1.04, 0.92)' },
+            { offset: 0.75, transform: 'scale(1, 1.03)' },
+            { transform: 'scale(1, 1)' }
+          ], { duration: 720, easing: 'ease-out' });
+          burst(fx, 22.3, 44, 'petal', 9, { stagger: 45 });
+        } else {
+          anim(el.basket, [
+            { transform: 'skewX(0deg)' }, { offset: 0.2, transform: 'skewX(10deg)' }, { offset: 0.42, transform: 'skewX(-8deg)' },
+            { offset: 0.64, transform: 'skewX(5deg)' }, { offset: 0.84, transform: 'skewX(-2deg)' }, { transform: 'skewX(0deg)' }
+          ], { duration: 1250, easing: 'ease-in-out' });
+          burst(fx, 22.3, 72, 'puff', 3, { size: 22 });
+        }
+      } else if (target === 'vases') {
+        if (v === 0) {
+          wobble(el.vases, 5, 560);
+          anim(el.fern, [{ transform: 'scaleY(1) rotate(0deg)' }, { offset: 0.4, transform: 'scaleY(1.12) rotate(-4deg)' }, { transform: 'scaleY(1) rotate(0deg)' }], { duration: 900, easing: 'ease-out' });
+          burst(fx, 46.5, 36, 'drop', 8);
+        } else if (v === 1) {
+          swing(el.fern, 8, 1700);
+          burst(fx, 44, 40, 'mote', 10, { stagger: 70 });
+        } else {
+          anim(hop, [
+            { transform: 'translate(0, 0)' },
+            { offset: 0.3, transform: 'translate(-14%, -16%) rotate(-10deg)' },
+            { offset: 0.65, transform: 'translate(-6%, 0) scale(1.08, 0.9)' },
+            { transform: 'translate(0, 0)' }
+          ], { duration: 700, easing: 'ease-out' });
+          swing(el.fern, 6, 450);
+          burst(fx, 44, 36, 'leaf', 5);
+        }
+      } else if (target === 'lamp') {
+        if (v === 0) {
+          wobble(el.lamp, 3, 480);
+          burst(fx, 58, 24, 'spark', 12);
+        } else if (v === 1) {
+          anim(lampGlowRef.current, [
+            { opacity: 1 }, { offset: 0.15, opacity: 0.5 }, { offset: 0.3, opacity: 0.95 }, { offset: 0.45, opacity: 0.6 },
+            { offset: 0.6, opacity: 1 }, { offset: 0.8, opacity: 0.7 }, { opacity: 1 }
+          ], { duration: 1500 });
+          burst(fx, 58, 22, 'firefly', 5);
+        } else {
+          burst(fx, 58, 22, 'ring', 2, { color: '#f5c265', size: 70, grow: 2.6, duration: 1300, stagger: 260 });
+        }
+      } else if (target === 'teapot') {
+        if (v === 0) {
+          anim(el.teapot, [
+            { transform: 'skewX(0deg) scaleY(1)' }, { offset: 0.35, transform: 'skewX(-9deg) scaleY(0.97)' },
+            { offset: 0.75, transform: 'skewX(-9deg) scaleY(0.97)' }, { transform: 'skewX(0deg) scaleY(1)' }
+          ], { duration: 1300, easing: 'ease-in-out' });
+          burst(fx, 85, 64, 'heartSteam', 4, { stagger: 160 });
+        } else if (v === 1) {
+          wobble(el.teapot, 5, 450);
+          anim(el.teapot, [{ transform: 'skewX(0deg)' }, { offset: 0.3, transform: 'skewX(4deg)' }, { offset: 0.65, transform: 'skewX(-4deg)' }, { transform: 'skewX(0deg)' }], { duration: 450, delay: 450 });
+          steamBoost();
+          burst(fx, 61.5, 52, 'ring', 4, { color: '#fffaf0', size: 26, grow: 2, duration: 800, stagger: 140 });
+        } else {
+          steamBoost();
+          burst(fx, 85, 70, 'ring', 3, { color: '#f5c265', size: 40, grow: 2.4, duration: 1500, stagger: 320 });
+          anim(body, [{ transform: 'rotate(0deg)' }, { offset: 0.5, transform: 'rotate(5deg) scale(1.03, 0.97)' }, { transform: 'rotate(0deg)' }], { duration: 1200, easing: 'ease-in-out' });
+        }
+      } else if (target === 'vines') {
+        const vines = vinesImgRef.current;
+        if (v === 0) {
+          swing(vines, 10, 1700);
+          burst(vinesFxRef.current, 50, 72, 'leafdrop', 6, { stagger: 120 });
+        } else if (v === 1) {
+          jump(62, 760);
+          anim(vines, [
+            { transform: 'translateY(0)' }, { offset: 0.3, transform: 'translateY(10px)' }, { offset: 0.55, transform: 'translateY(-5px)' },
+            { offset: 0.8, transform: 'translateY(2px)' }, { transform: 'translateY(0)' }
+          ], { duration: 1000, delay: 280, easing: 'ease-out' });
+          burst(vinesFxRef.current, 50, 72, 'leafdrop', 3);
+        } else {
+          swing(vines, 6, 1500);
+          swing(el.fern, 10, 1500);
+          burst(fx, 96, 30, 'leafwind', 6, { stagger: 110 });
+        }
+      }
+    }, [shadowPulse]);
+
+    // mode: 'click' | 'hover' | 'auto'.
     const visit = useCallback(function visitProp(target, mode) {
       const st = duckState.current;
       if (mode !== 'auto') st.lastUser = Date.now();
       if (mode === 'hover' && st.lastReact.target === target && Date.now() - st.lastReact.at < 1500) return;
       if (st.busy) { st.queued = { target, mode }; return; }
       const runner = duckRef.current;
-      const flip = duckFlipRef.current;
-      if (!runner || !flip) return;
+      if (!runner || !duckFlipRef.current) return;
       const stop = STOPS[target];
       const motion = fullMotionRef.current;
       const go = target !== 'duck' && Math.abs(stop.x - st.x) > 4;
@@ -2241,15 +2471,18 @@ html:not(.full-motion) *::after {
       const travel = motion ? hops * HOP_MS : 0;
       if (go) {
         setBubble(null);
-        flip.classList.toggle('is-left', stop.x < st.x);
+        turnDuck(stop.x < st.x);
         runner.style.setProperty('--travel', travel + 'ms');
         runner.style.left = pctX(stop.x);
         st.x = stop.x;
-        if (motion && duckHopRef.current) duckHopRef.current.animate(HOP_FRAMES, { duration: HOP_MS, iterations: hops });
+        if (motion && duckHopRef.current) {
+          duckHopRef.current.animate(HOP_FRAMES, { duration: HOP_MS, iterations: hops });
+          shadowPulse(HOP_MS, hops);
+        }
       }
       st.busy = true;
       setTimeout(() => {
-        if (stop.face) flip.classList.toggle('is-left', stop.face < 0);
+        if (stop.face) turnDuck(stop.face < 0);
         react(target, mode);
         st.busy = false;
         if (st.queued) {
@@ -2258,7 +2491,7 @@ html:not(.full-motion) *::after {
           visitProp(q.target, q.mode);
         }
       }, travel);
-    }, [react]);
+    }, [react, turnDuck, shadowPulse]);
 
     function propHandlers(target) {
       const click = {
@@ -2285,6 +2518,43 @@ html:not(.full-motion) *::after {
       const t = setTimeout(() => setBubble(null), 2200);
       return () => clearTimeout(t);
     }, [bubble]);
+
+    // Diorama pop-up: properti meja dan bebek berdiri satu per satu dari permukaan meja saat halaman dibuka.
+    useEffect(() => {
+      if (!fullMotionRef.current) return;
+      const nodes = ['basket', 'vases', 'fern', 'lamp', 'teapot'].map(id => propEls.current[id]).concat(duckHopRef.current);
+      nodes.forEach((node, i) => node && node.animate && node.animate([
+        { transform: 'perspective(600px) rotateX(-55deg) scaleY(0.85)', opacity: 0 },
+        { offset: 0.7, opacity: 1 },
+        { transform: 'perspective(600px) rotateX(0deg) scaleY(1)', opacity: 1 }
+      ], { duration: 720, delay: 260 + i * 60, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'backwards' }));
+    }, []);
+
+    // Kemiringan kartu 2.5D mengikuti kursor (hanya pointer hover dan animasi penuh).
+    useEffect(() => {
+      if (!window.matchMedia || !window.matchMedia('(hover: hover)').matches) return;
+      let active = null;
+      const reset = (card) => {
+        card.classList.remove('tilting');
+        ['--rx', '--ry', '--mx', '--my'].forEach(v => card.style.removeProperty(v));
+      };
+      function onMove(e) {
+        const card = e.target && e.target.closest ? e.target.closest('.product-card') : null;
+        if (active && active !== card) reset(active);
+        active = card;
+        if (!card || !fullMotionRef.current) return;
+        const r = card.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width;
+        const py = (e.clientY - r.top) / r.height;
+        card.classList.add('tilting');
+        card.style.setProperty('--ry', ((px - 0.5) * 8).toFixed(2) + 'deg');
+        card.style.setProperty('--rx', ((0.5 - py) * 7).toFixed(2) + 'deg');
+        card.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
+        card.style.setProperty('--my', (py * 100).toFixed(1) + '%');
+      }
+      document.addEventListener('pointermove', onMove, { passive: true });
+      return () => document.removeEventListener('pointermove', onMove);
+    }, []);
 
     // Rutinitas mandiri: hanya saat animasi penuh, hero terlihat, dan pengguna tidak sedang bermain.
     useEffect(() => {
@@ -2427,7 +2697,7 @@ html:not(.full-motion) *::after {
     useEffect(() => {
       document.documentElement.lang = lang;
       document.title = STRINGS[lang].docTitle;
-      try { localStorage.setItem('lembah-lang', lang); } catch (e) {}
+      try { localStorage.setItem('softscape-lang', lang); } catch (e) {}
     }, [lang]);
 
     // Ganti tema tanpa transisi meleber (suppress transitions for 1 frame)
@@ -2436,7 +2706,7 @@ html:not(.full-motion) *::after {
       root.classList.add('no-transitions');
       const nextDark = root.classList.toggle('dark');
       setDark(nextDark);
-      try { localStorage.setItem('lembah-theme', nextDark ? 'dark' : 'light'); } catch (e) {}
+      try { localStorage.setItem('softscape-theme', nextDark ? 'dark' : 'light'); } catch (e) {}
       void root.offsetHeight;
       requestAnimationFrame(() => root.classList.remove('no-transitions'));
     }
@@ -2444,7 +2714,7 @@ html:not(.full-motion) *::after {
     function toggleMotion() {
       const next = document.documentElement.classList.toggle('full-motion');
       setFullMotion(next);
-      try { localStorage.setItem('lembah-motion-v2', next ? 'full' : 'reduced'); } catch (e) {}
+      try { localStorage.setItem('softscape-motion-v2', next ? 'full' : 'reduced'); } catch (e) {}
       showToast(next ? t.toastMotionOn : t.toastMotionOff);
     }
 
@@ -2576,7 +2846,7 @@ html:not(.full-motion) *::after {
                     style: { left: pctX(p.x), top: pctY(p.y), width: pctX(p.w) }
                   }, propHandlers(p.group)))
                 ),
-                h('div', { className: 'hero-lamp-glow' }),
+                h('div', { ref: lampGlowRef, className: 'hero-lamp-glow' }),
                 h('div', { className: 'hero-lamp-beam' }),
                 [
                   { x: 526, y: 158, w: 42 },
@@ -2596,9 +2866,18 @@ html:not(.full-motion) *::after {
                 ),
                 h('div', Object.assign({ ref: duckRef, className: 'duck-runner', style: { left: pctX(STOPS.basket.x) } }, propHandlers('duck')),
                   bubble && h('span', { key: bubble.key, className: 'duck-bubble' + (duckState.current.x > (window.innerWidth <= 540 ? 300 : 560) ? ' is-left' : '') }, bubble.text),
+                  h('span', { ref: duckShadowRef, className: 'duck-shadow' }),
                   h('div', { ref: duckFlipRef, className: 'duck-flip' },
                     h('div', { ref: duckHopRef, className: 'duck-hop' },
-                      h('img', { className: 'hero-layer-duck', src: './assets/layer-duck.png', alt: '', draggable: false })
+                      h('div', { ref: duckBodyRef, className: 'duck-body' },
+                        // Lapisan inti berwarna oker memberi ketebalan saat bebek berputar 60–120 derajat.
+                        [-3.6, -1.2, 1.2, 3.6].map(z =>
+                          h('img', { key: z, className: 'duck-core', src: './assets/layer-duck.png', alt: '', draggable: false, style: { '--z': z + 'px' } })
+                        ),
+                        h('span', { className: 'duck-spine' }),
+                        h('img', { ref: (n) => { duckFaceRefs.current[0] = n; }, className: 'duck-face', src: './assets/layer-duck.png', alt: '', draggable: false }),
+                        h('img', { ref: (n) => { duckFaceRefs.current[1] = n; }, className: 'duck-face duck-back', src: './assets/layer-duck.png', alt: '', draggable: false })
+                      )
                     )
                   )
                 ),

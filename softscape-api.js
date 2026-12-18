@@ -14,10 +14,10 @@
 
   const CATEGORIES = [
     { slug: 'all', label: 'Semua' },
-    { slug: 'home-decoration', label: 'Hiasan Ruang' },
-    { slug: 'furniture', label: 'Perabotan Kayu' },
-    { slug: 'kitchen-accessories', label: 'Dapur & Seduh' },
-    { slug: 'fragrances', label: 'Aroma Ruang' }
+    { slug: 'home-decoration', label: 'Home Decor' },
+    { slug: 'furniture', label: 'Wood Furniture' },
+    { slug: 'kitchen-accessories', label: 'Kitchen & Brew' },
+    { slug: 'fragrances', label: 'Home Fragrances' }
   ];
 
   const CATEGORY_MAP = Object.fromEntries(CATEGORIES.map((c) => [c.slug, c.label]));
@@ -65,11 +65,11 @@
     'bedside table african cherry': ['Meja Nakas Kayu Ceri Afrika', 'Meja samping tempat tidur bergaya hangat dan fungsional untuk kamar tidur. Dilengkapi ruang simpan yang praktis dengan sentuhan warna kayu ceri yang elegan.'],
     'knoll saarinen executive conference chair': ['Kursi Kerja Eksekutif Knoll Saarinen', 'Kursi modern dan ergonomis dengan siluet klasik yang tak lekang waktu. Nyaman digunakan untuk ruang kerja di rumah maupun ruang rapat.'],
     'wooden bathroom sink with mirror': ['Wastafel Kamar Mandi Kayu dengan Cermin', 'Perpaduan unik antara meja wastafel kayu hangat dan cermin senada. Menghadirkan suasana kamar mandi yang rapi, alami, dan menawan.'],
-    'calvin klein ck one': ['Parfum Calvin Klein CK One', 'Wewangian uniseks klasik dari Calvin Klein yang dikenal dengan aroma segar dan bersih. Ringan, serbaguna, dan nyaman dipakai sepanjang hari.'],
-    'chanel coco noir eau de': ['Parfum Chanel Coco Noir Eau de', 'Wewangian elegan dan memikat dari Chanel dengan perpaduan aroma jeruk bali, mawar, dan kayu cendana. Cocok untuk melengkapi suasana malam yang istimewa.'],
-    'dior j adore': ['Parfum Dior J\'adore', 'Wewangian bunga yang mewah dari Dior dengan harmoni kenanga, mawar, dan melati. Memancarkan kesan feminin yang lembut dan anggun.'],
-    'dolce shine eau de': ['Parfum Dolce Shine Eau de', 'Wewangian buah yang cerah dari Dolce & Gabbana dengan paduan mangga, melati, dan kayu lembut. Menghadirkan aroma ceria yang segar dan penuh semangat.'],
-    'gucci bloom eau de': ['Parfum Gucci Bloom Eau de', 'Wewangian bunga yang menawan dari Gucci dengan aroma sedap malam, melati, dan bunga ceguk. Terasa modern, lembut, dan romantis.'],
+    'calvin klein ck one': ['Calvin Klein CK One', 'Wewangian uniseks klasik dari Calvin Klein yang dikenal dengan aroma segar dan bersih. Ringan, serbaguna, dan nyaman dipakai sepanjang hari.'],
+    'chanel coco noir eau de': ['Chanel Coco Noir Eau de Parfum', 'Wewangian elegan dan memikat dari Chanel dengan perpaduan aroma jeruk bali, mawar, dan kayu cendana. Cocok untuk melengkapi suasana malam yang istimewa.'],
+    'dior j adore': ['Dior J\'adore', 'Wewangian bunga yang mewah dari Dior dengan harmoni kenanga, mawar, dan melati. Memancarkan kesan feminin yang lembut dan anggun.'],
+    'dolce shine eau de': ['Dolce Shine Eau de Parfum', 'Wewangian buah yang cerah dari Dolce & Gabbana dengan paduan mangga, melati, dan kayu lembut. Menghadirkan aroma ceria yang segar dan penuh semangat.'],
+    'gucci bloom eau de': ['Gucci Bloom Eau de Parfum', 'Wewangian bunga yang menawan dari Gucci dengan aroma sedap malam, melati, dan bunga ceguk. Terasa modern, lembut, dan romantis.'],
     'bamboo spatula': ['Spatula Bambu Alami', 'Alat masak serbaguna yang terbuat dari bambu ramah lingkungan. Nyaman dipakai untuk membalik, mengaduk, dan menyajikan aneka hidangan.'],
     'black aluminium cup': ['Cangkir Aluminium Hitam', 'Cangkir modern dan tahan lama yang cocok untuk minuman panas maupun dingin. Balutan warna hitamnya memberi kesan rapi pada koleksi perlengkapan seduh Anda.'],
     'black whisk': ['Pengocok Adonan Hitam', 'Perlengkapan dapur andalan untuk mengocok telur, saus, dan adonan hingga rata. Gagangnya ergonomis dengan tampilan ramping yang praktis disimpan.'],
@@ -124,6 +124,11 @@
   const SEARCH_SYNONYMS = {
     'tempat tidur': ['bed', 'bedframe', 'bedside', 'mattress'],
     'kamar mandi': ['bathroom', 'sink', 'vanity', 'mirror'],
+    'hiasan ruang': ['decor', 'home decor', 'decoration'],
+    'perabotan kayu': ['furniture', 'wood furniture', 'wood'],
+    'dapur & seduh': ['kitchen', 'kitchen & brew'],
+    'aroma ruang': ['fragrance', 'home fragrances', 'perfume'],
+    perabotan: ['furniture', 'wood furniture'],
     lampu: ['lamp', 'light', 'lighting', 'lantern', 'bulb'],
     vas: ['vase', 'pot', 'planter'],
     pot: ['pot', 'planter', 'vase'],
