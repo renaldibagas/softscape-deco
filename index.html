@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" sizes="192x192" href="./assets/logo-softscape-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&family=Schibsted+Grotesk:wght@400..700&display=swap" rel="stylesheet">
 <script>
 // Sinkronkan tema, gerak, dan bahasa sebelum render pertama agar tidak berkedip.
 // Animasi selalu aktif pada kunjungan pertama; hanya tombol angin yang menyimpan 'reduced'.
@@ -49,9 +49,8 @@
   --shadow-sm: 0 1px 2px #182d230d, 0 4px 12px #182d230f;
   --shadow-md: 0 2px 6px #182d2310, 0 14px 32px #182d2318;
   --shadow-lg: 0 8px 24px #10241b1f, 0 24px 60px #10241b29;
-  --serif: 'Fraunces', Georgia, serif;
-  --sans: 'DM Sans', system-ui, -apple-system, sans-serif;
-  --hand: 'Caveat', cursive;
+  --serif: 'Newsreader', Georgia, serif;
+  --sans: 'Schibsted Grotesk', system-ui, -apple-system, sans-serif;
   --wide: min(92%, 1180px);
   --ease-out: cubic-bezier(0.2, 0, 0, 1);
   color-scheme: light;
@@ -104,7 +103,7 @@ h1, h2, h3, p, figure { margin: 0; }
 h1, h2, h3, .brand-name {
   font-family: var(--serif);
   font-weight: 600;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
   line-height: 1.08;
 }
 a { color: inherit; text-decoration: none; }
@@ -283,24 +282,28 @@ button {
   background: linear-gradient(95deg, var(--vellum) 0%, color-mix(in srgb, var(--vellum) 96%, transparent) 38%, color-mix(in srgb, var(--vellum) 56%, transparent) 58%, transparent 82%);
 }
 /* Langit malam: gradasi senja nila, bulan, kabut cakrawala, dan siluet bukit samar */
-:root.dark .hero-layer-sky {
+/* Lapisan langit malam terpisah: dipudar lewat opacity agar pergantian siang-malam halus */
+.hero-night {
+  position: absolute;
+  inset: -8% -8%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 680ms cubic-bezier(0.22, 1, 0.36, 1);
   background:
     linear-gradient(0deg, #f3d9a21f 0%, transparent 26%),
     radial-gradient(circle at 63% 20%, #fff6dc 0 1.3%, #ffe7ad55 2.2%, #ffe7ad14 7%, transparent 12%),
     linear-gradient(180deg, #19204c 0%, #1a2d54 32%, #1b3f4a 60%, #11261f 100%);
 }
-:root.dark .hero-layer-sky::after {
+:root.dark .hero-night { opacity: 1; }
+.hero-night::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: url('./assets/layer-sky-valley.jpg') center center / cover no-repeat;
-  mix-blend-mode: luminosity;
-  opacity: 0.2;
-  -webkit-mask-image: linear-gradient(180deg, transparent 38%, #000 74%);
-  mask-image: linear-gradient(180deg, transparent 38%, #000 74%);
+  background: radial-gradient(ellipse 90% 45% at 72% 84%, #20423888 0%, #10241e66 48%, transparent 78%);
 }
-.hero-stars { position: absolute; inset: 0; display: none; pointer-events: none; }
-:root.dark .hero-stars { display: block; }
+.hero-stars { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 680ms cubic-bezier(0.22, 1, 0.36, 1); }
+:root.dark .hero-stars { opacity: 1; }
+html:not(.dark) .hero-stars::before, html:not(.dark) .hero-stars::after { animation-play-state: paused; }
 .hero-stars::before,
 .hero-stars::after {
   content: "";
@@ -353,10 +356,9 @@ button {
   width: 100%;
   height: auto;
   display: block;
-  filter: drop-shadow(0 8px 18px #182d2320);
 }
 :root.dark .hero-layer-table {
-  filter: brightness(0.97) saturate(1.05) drop-shadow(0 10px 22px #02080690);
+  filter: brightness(0.97) saturate(1.05);
 }
 .hero-lamp-glow {
   position: absolute;
@@ -365,23 +367,21 @@ button {
   width: 44%;
   aspect-ratio: 1;
   border-radius: 50%;
-  background: radial-gradient(circle, #ffe49c99 0%, #f5b94240 42%, transparent 72%);
-  mix-blend-mode: screen;
-  opacity: 0.55;
+  background: radial-gradient(circle, #ffdf88cc 0%, #f2aa3666 44%, transparent 74%);
+  opacity: 0.42;
   pointer-events: none;
   z-index: 3;
-  transition: opacity 300ms var(--ease-out);
+  transition: opacity 680ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 :root.dark .hero-lamp-glow {
-  opacity: 0.95;
-  background: radial-gradient(circle, #ffdf88cc 0%, #f2aa3666 44%, transparent 74%);
+  opacity: 0.96;
 }
 .full-motion .hero-lamp-glow {
   animation: lampPulse 4.6s ease-in-out infinite alternate;
 }
 @keyframes lampPulse {
-  from { transform: scale(0.94); opacity: 0.48; }
-  to { transform: scale(1.08); opacity: 0.88; }
+  from { transform: scale(0.94); }
+  to { transform: scale(1.07); }
 }
 /* Layer 4: Maskot bebek yang melompat antar dekorasi (posisi diatur JS lewat left %) */
 .duck-runner {
@@ -506,10 +506,9 @@ button {
   height: auto;
   display: block;
   transform-origin: 50% 0%;
-  filter: drop-shadow(0 8px 14px #182d2322);
 }
 :root.dark .hero-layer-vines {
-  filter: brightness(0.9) saturate(1.05) drop-shadow(0 8px 16px #02080680);
+  filter: brightness(0.9) saturate(1.05);
 }
 .full-motion .hero-layer-vines {
   animation: vineSway 6.2s ease-in-out infinite alternate;
@@ -538,7 +537,7 @@ button {
   from { transform: rotate(-2.5deg); }
   to { transform: rotate(3deg); }
 }
-:root.dark .hero-prop { filter: brightness(0.98) saturate(1.05); }
+
 /* Lampu kuningan: ketuk untuk mode lentera terang */
 .hero-lamp-beam {
   position: absolute;
@@ -554,7 +553,6 @@ button {
   transition: opacity 300ms var(--ease-out);
 }
 :root.dark .hero-lamp-beam {
-  mix-blend-mode: screen;
   background: radial-gradient(ellipse at 50% 0%, #ffe39dbb 0%, #ffcf6a44 45%, transparent 75%);
 }
 .lamp-bright .hero-lamp-beam { opacity: 1; }
@@ -640,10 +638,11 @@ button {
   background: #fff9b0;
   box-shadow: 0 0 10px 3px #ffce54;
   z-index: 2;
-  opacity: 0.72;
-  display: none;
+  opacity: 0;
+  transition: opacity 680ms cubic-bezier(0.22, 1, 0.36, 1);
 }
-:root.dark .hero-firefly { display: block; }
+:root.dark .hero-firefly { opacity: 0.72; }
+html:not(.dark):not(.theme-transitioning) .hero-firefly { animation-play-state: paused; }
 :root.dark.full-motion .hero-firefly {
   animation: fireflyFloat 4.2s ease-in-out infinite alternate;
   animation-delay: var(--fd, 0s);
@@ -666,7 +665,7 @@ button {
 /* Teks tetap bisa dipilih; ruang kosong di sekitarnya meneruskan klik ke dekorasi hero */
 .hero-content > * { pointer-events: auto; }
 .hero-kicker {
-  font: 600 24px/1.1 var(--hand);
+  font: italic 400 23px/1.2 var(--serif);
   color: var(--green);
 }
 .hero h1 {
@@ -714,9 +713,7 @@ button {
   z-index: 25;
   margin-top: 24px;
   padding-block: 12px;
-  background: color-mix(in srgb, var(--paper) 84%, transparent);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: color-mix(in srgb, var(--paper) 96%, transparent);
   border-bottom: 1px solid var(--line);
 }
 .toolbar {
@@ -1019,14 +1016,7 @@ button {
 
 /* Kartu masuk sekali saat data tiba; menyaring tetap instan */
 /* Buku pop-up: kartu berdiri dari lipatan bawah saat data tiba */
-.full-motion .product-grid.is-entering .product-card {
-  animation: cardEnter 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
-  animation-delay: calc(var(--i, 0) * 45ms);
-}
-@keyframes cardEnter {
-  from { opacity: 0; transform: perspective(1100px) rotateX(-16deg); }
-  to { opacity: 1; transform: perspective(1100px) rotateX(0deg); }
-}
+/* Kartu katalog langsung tenang & terbaca tanpa pemicu animasi beruntun */
 @media (hover: hover) {
   .product-card:hover .card-media img { transform: scale(1.04); }
 }
@@ -1051,7 +1041,6 @@ button {
   font-size: 11.5px;
   font-weight: 700;
   line-height: 1.2;
-  backdrop-filter: blur(8px);
 }
 .badge-cat {
   background: color-mix(in srgb, var(--vellum) 88%, transparent);
@@ -1246,7 +1235,6 @@ button {
   inset: 0;
   z-index: 50;
   background: color-mix(in srgb, #0b1b15 62%, transparent);
-  backdrop-filter: blur(6px);
   display: grid;
   place-items: center;
   padding: 18px;
@@ -1268,8 +1256,8 @@ button {
 }
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 @keyframes modalEnter {
-  from { opacity: 0; transform: perspective(1100px) rotateX(-16deg) translateY(10px); }
-  to { opacity: 1; transform: perspective(1100px) rotateX(0deg) translateY(0); }
+  from { opacity: 0; transform: translateY(10px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
 }
 .modal-panel { transform-origin: 50% 100%; }
 
@@ -1518,7 +1506,7 @@ html:not(.full-motion) *::after {
   /* Hero ponsel: jaga teks bersih dari keranjang gantung dan partikel */
   .hero-kicker { margin-right: 76px; }
   .hero-layer-vines-wrap { width: 92px; right: 2px; }
-  .hero-leaf, :root.dark .hero-firefly:nth-of-type(n+3) { display: none; }
+  .hero-leaf, .hero-firefly:nth-of-type(n+3) { display: none; }
 
   /* Modal menjadi bottom sheet di ponsel */
   .modal-backdrop { place-items: end stretch; padding: 0; }
@@ -1590,19 +1578,6 @@ html:not(.full-motion) *::after {
   --page-edge: rgba(214, 176, 136, 0.22);
   --line: rgba(214, 176, 136, 0.14);
 }
-/* Tekstur kertas katun yang sangat halus di seluruh kanvas */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 90;
-  pointer-events: none;
-  opacity: 0.045;
-  mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .27 0 0 0 0 .18 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-:root.dark body::before { mix-blend-mode: screen; opacity: 0.035; }
-
 /* Pembatas sulur botani di antara hero, meja filter, dan footer */
 .sprig-divider { display: flex; align-items: center; gap: 14px; margin-top: 26px; color: var(--walnut); }
 .sprig-divider::before,
@@ -1616,7 +1591,7 @@ body::before {
 .sprig-divider + .toolbar-wrap { margin-top: 8px; }
 
 /* Meja filter herbarium */
-.toolbar-wrap { background: color-mix(in srgb, var(--paper) 90%, transparent); box-shadow: 0 1px 0 var(--line), 0 4px 0 -3px var(--line); border-bottom: 0; }
+.toolbar-wrap { background: color-mix(in srgb, var(--paper) 96%, transparent); box-shadow: 0 1px 0 var(--line), 0 4px 0 -3px var(--line); border-bottom: 0; }
 .search-input {
   border-radius: 4px;
   background: var(--panel);
@@ -1709,7 +1684,7 @@ body::before {
 .price, .modal-price { color: var(--walnut); }
 .rating svg { fill: var(--gold); stroke: var(--gold); }
 .card-footer { border-top: 1px dashed color-mix(in srgb, var(--walnut) 28%, transparent); }
-.feature-badge { align-self: flex-start; font: 600 21px/1 var(--hand); color: var(--terracotta); margin-bottom: -2px; }
+.feature-badge { align-self: flex-start; font: italic 400 20px/1 var(--serif); color: var(--terracotta); margin-bottom: -2px; }
 .btn { border-radius: 4px; }
 .notice-strip, .state-card { border-radius: 6px; }
 
@@ -1788,6 +1763,48 @@ html:not(.full-motion) .vine-corner .sprout { transform: scale(0.85) rotate(0deg
 }
 .hero-firefly:nth-of-type(2n) { --halo: 124px; }
 .hero-firefly:nth-of-type(3n) { --halo: 60px; }
+
+/* Jeda animasi hero saat tidak terlihat */
+.hero-paused,
+.hero-paused *,
+.hero-paused *::before,
+.hero-paused *::after { animation-play-state: paused !important; }
+
+/* Transisi siang <-> malam terkoordinasi, hanya selama klik tombol tema (bukan saat muat awal) */
+/* Permukaan kertas, vellum, kartu, dan kontrol bertransisi halus saat ganti tema */
+.theme-transitioning body,
+.theme-transitioning .site-header,
+.theme-transitioning .hero,
+.theme-transitioning .hero-scrim,
+.theme-transitioning .toolbar-wrap,
+.theme-transitioning .search-input,
+.theme-transitioning .sort-select,
+.theme-transitioning .stock-toggle,
+.theme-transitioning .pill,
+.theme-transitioning .pill-count,
+.theme-transitioning .lang-toggle,
+.theme-transitioning .nav-back,
+.theme-transitioning .icon-btn,
+.theme-transitioning .product-card,
+.theme-transitioning .card-media,
+.theme-transitioning .card-media > img,
+.theme-transitioning .plate-no,
+.theme-transitioning .badge,
+.theme-transitioning .btn,
+.theme-transitioning .notice-strip,
+.theme-transitioning .state-card,
+.theme-transitioning .site-footer {
+  transition: background-color 560ms cubic-bezier(0.22, 1, 0.36, 1), border-color 560ms cubic-bezier(0.22, 1, 0.36, 1), color 560ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 560ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.theme-transitioning .hero-layer-table,
+.theme-transitioning .hero-layer-vines {
+  transition: filter 620ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* Ikon matahari <-> bulan berputar dan memudar */
+.theme-icons { position: relative; display: inline-grid; width: 18px; height: 18px; }
+.theme-icons .icon { position: absolute; inset: 0; transition: opacity 420ms var(--ease-out), transform 560ms cubic-bezier(0.22, 1, 0.36, 1); }
+:root.dark .theme-icons .icon-moon { opacity: 0; transform: rotate(-90deg) scale(0.6); }
+html:not(.dark) .theme-icons .icon-sun { opacity: 0; transform: rotate(90deg) scale(0.6); }
 </style>
 </head>
 <body>
@@ -2789,41 +2806,15 @@ html:not(.full-motion) .vine-corner .sprout { transform: scale(0.85) rotate(0deg
       return () => clearTimeout(t);
     }, [bubble]);
 
-    // Diorama pop-up: properti meja dan bebek berdiri satu per satu dari permukaan meja saat halaman dibuka.
-    useEffect(() => {
-      if (!fullMotionRef.current) return;
-      const nodes = ['basket', 'vases', 'fern', 'lamp', 'teapot'].map(id => propEls.current[id]).concat(duckHopRef.current);
-      nodes.forEach((node, i) => node && node.animate && node.animate([
-        { transform: 'perspective(600px) rotateX(-55deg) scaleY(0.85)', opacity: 0 },
-        { offset: 0.7, opacity: 1 },
-        { transform: 'perspective(600px) rotateX(0deg) scaleY(1)', opacity: 1 }
-      ], { duration: 720, delay: 260 + i * 60, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'backwards' }));
-    }, []);
+    // Properti meja langsung hadir tenang sejak frame pertama agar masuk situs terasa instan tanpa lag.
 
-    // Kemiringan kartu 2.5D mengikuti kursor (hanya pointer hover dan animasi penuh).
+    // Hero di luar layar: jeda semua animasi CSS agar gulir katalog tetap ringan.
     useEffect(() => {
-      if (!window.matchMedia || !window.matchMedia('(hover: hover)').matches) return;
-      let active = null;
-      const reset = (card) => {
-        card.classList.remove('tilting');
-        ['--rx', '--ry', '--mx', '--my'].forEach(v => card.style.removeProperty(v));
-      };
-      function onMove(e) {
-        const card = e.target && e.target.closest ? e.target.closest('.product-card') : null;
-        if (active && active !== card) reset(active);
-        active = card;
-        if (!card || !fullMotionRef.current) return;
-        const r = card.getBoundingClientRect();
-        const px = (e.clientX - r.left) / r.width;
-        const py = (e.clientY - r.top) / r.height;
-        card.classList.add('tilting');
-        card.style.setProperty('--ry', ((px - 0.5) * 8).toFixed(2) + 'deg');
-        card.style.setProperty('--rx', ((0.5 - py) * 7).toFixed(2) + 'deg');
-        card.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
-        card.style.setProperty('--my', (py * 100).toFixed(1) + '%');
-      }
-      document.addEventListener('pointermove', onMove, { passive: true });
-      return () => document.removeEventListener('pointermove', onMove);
+      const hero = heroRef.current;
+      if (!hero || !('IntersectionObserver' in window)) return;
+      const io = new IntersectionObserver(([entry]) => hero.classList.toggle('hero-paused', !entry.isIntersecting), { threshold: 0 });
+      io.observe(hero);
+      return () => io.disconnect();
     }, []);
 
     // Rutinitas mandiri: hanya saat animasi penuh, hero terlihat, dan pengguna tidak sedang bermain.
@@ -2863,17 +2854,28 @@ html:not(.full-motion) .vine-corner .sprout { transform: scale(0.85) rotate(0deg
       return () => clearTimeout(t);
     }, [toast]);
 
-    // Scroll progress bar
+    // Scroll progress bar (ukuran dokumen di-cache di luar event scroll agar bebas reflow)
     useEffect(() => {
+      let maxScroll = 1;
+      function updateMax() {
+        maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      }
       function onScroll() {
         if (!progressRef.current) return;
-        const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-        const ratio = Math.min(1, Math.max(0, window.scrollY / max));
+        const ratio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
         progressRef.current.style.transform = 'scaleX(' + ratio + ')';
       }
-      window.addEventListener('scroll', onScroll, { passive: true });
+      updateMax();
       onScroll();
-      return () => window.removeEventListener('scroll', onScroll);
+      const ro = 'ResizeObserver' in window ? new ResizeObserver(() => { updateMax(); onScroll(); }) : null;
+      if (ro) ro.observe(document.documentElement);
+      window.addEventListener('resize', updateMax, { passive: true });
+      window.addEventListener('scroll', onScroll, { passive: true });
+      return () => {
+        if (ro) ro.disconnect();
+        window.removeEventListener('resize', updateMax);
+        window.removeEventListener('scroll', onScroll);
+      };
     }, []);
 
     // Kata kunci dikirim ke server setelah jeda ketik 260ms.
@@ -2973,12 +2975,14 @@ html:not(.full-motion) .vine-corner .sprout { transform: scale(0.85) rotate(0deg
     // Ganti tema tanpa transisi meleber (suppress transitions for 1 frame)
     function toggleTheme() {
       const root = document.documentElement;
-      root.classList.add('no-transitions');
+      // Kelas transisi hanya hidup 750ms selama pergantian tema.
+      root.classList.add('theme-transitioning');
+      void root.offsetWidth;
+      clearTimeout(toggleTheme.timer);
+      toggleTheme.timer = setTimeout(() => root.classList.remove('theme-transitioning'), 750);
       const nextDark = root.classList.toggle('dark');
       setDark(nextDark);
       try { localStorage.setItem('softscape-theme', nextDark ? 'dark' : 'light'); } catch (e) {}
-      void root.offsetHeight;
-      requestAnimationFrame(() => root.classList.remove('no-transitions'));
     }
 
     function toggleMotion() {
@@ -3083,7 +3087,7 @@ html:not(.full-motion) .vine-corner .sprout { transform: scale(0.85) rotate(0deg
               'aria-pressed': String(dark),
               'aria-label': dark ? t.toLight : t.toDark,
               title: dark ? t.toLight : t.toDark
-            }, h(Icon, { name: dark ? 'sun' : 'moon' }))
+            }, h('span', { className: 'theme-icons', 'aria-hidden': 'true' }, h(Icon, { name: 'sun', className: 'icon-sun' }), h(Icon, { name: 'moon', className: 'icon-moon' })))
           )
         )
       ),
@@ -3101,6 +3105,7 @@ html:not(.full-motion) .vine-corner .sprout { transform: scale(0.85) rotate(0deg
           },
             h('div', { className: 'hero-scene', 'aria-hidden': 'true' },
               h('div', { className: 'hero-layer-sky' }),
+              h('div', { className: 'hero-night' }),
               h('div', { className: 'hero-stars' }),
               h('div', { className: 'hero-scrim' }),
               h('div', { className: 'hero-layer-table-wrap' + (lampBright ? ' lamp-bright' : '') },
@@ -3141,7 +3146,7 @@ html:not(.full-motion) .vine-corner .sprout { transform: scale(0.85) rotate(0deg
                     h('div', { ref: duckHopRef, className: 'duck-hop' },
                       h('div', { ref: duckBodyRef, className: 'duck-body' },
                         // Lapisan inti berwarna oker memberi ketebalan saat bebek berputar 60–120 derajat.
-                        [-3.6, -1.2, 1.2, 3.6].map(z =>
+                        [-2, 2].map(z =>
                           h('img', { key: z, className: 'duck-core', src: './assets/layer-duck.png', alt: '', draggable: false, style: { '--z': z + 'px' } })
                         ),
                         h('span', { className: 'duck-spine' }),
@@ -3326,7 +3331,7 @@ html:not(.full-motion) .vine-corner .sprout { transform: scale(0.85) rotate(0deg
                   className: 'card-media',
                   onClick: (e) => openProduct(product, e)
                 },
-                  h(SafeImg, { key: product.thumbnail || 'none', src: product.thumbnail, alt: product.title, loading: idx < 6 ? 'eager' : 'lazy' }),
+                  h(SafeImg, { key: product.thumbnail || 'none', src: product.thumbnail, alt: product.title, loading: 'eager' }),
                   h('span', { className: 'plate-no tabular', 'aria-hidden': 'true' }, 'No. ' + String(idx + 1).padStart(2, '0')),
                   h('div', { className: 'card-badges' },
                     h('span', { className: 'badge badge-cat', 'data-cat': product.category }, categoryLabel(product.category, lang)),
