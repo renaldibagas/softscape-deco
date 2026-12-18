@@ -1,0 +1,2866 @@
+<!doctype html>
+<html lang="id" class="full-motion">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Softscape Deco — Katalog perabotan, hiasan ruang, perlengkapan dapur, dan aroma rumah bergaya Lembah Angin. Cari produk dan pesan langsung via WhatsApp.">
+<title>Softscape Deco · Katalog Dekorasi &amp; Rumah Hangat</title>
+<link rel="icon" type="image/svg+xml" href="./assets/logo-softscape.svg">
+<link rel="icon" type="image/png" sizes="64x64" href="./assets/favicon-softscape.png">
+<link rel="apple-touch-icon" sizes="192x192" href="./assets/logo-softscape-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet">
+<script>
+// Sinkronkan tema, gerak, dan bahasa sebelum render pertama agar tidak berkedip.
+// Animasi selalu aktif pada kunjungan pertama; hanya tombol angin yang menyimpan 'reduced'.
+(function(){
+  try {
+    var savedTheme = localStorage.getItem('lembah-theme');
+    if (savedTheme === 'dark') document.documentElement.classList.add('dark');
+    if (localStorage.getItem('lembah-motion-v2') === 'reduced') {
+      document.documentElement.classList.remove('full-motion');
+    }
+    var urlLang = new URLSearchParams(location.search).get('lang');
+    var lang = urlLang === 'en' || urlLang === 'id' ? urlLang : localStorage.getItem('lembah-lang');
+    if (lang === 'en') document.documentElement.lang = 'en';
+  } catch (e) {}
+})();
+</script>
+<style>
+/* Token Lembah Angin — selaras dengan portofolio index.html */
+:root {
+  --paper: #fff9eb;
+  --vellum: #fff9e9;
+  --panel: #fffdf6;
+  --ink: #183930;
+  --green: #246350;
+  --green-hover: #1d5141;
+  --muted: #43584d;
+  --faint: #e9eddc;
+  --line: #254c3824;
+  --page-edge: #d8c9a5;
+  --gold: #d99024;
+  --art-gold: #bc914e;
+  --art-leaf: #779269;
+  --danger: #a63a2b;
+  --danger-bg: #fbece8;
+  --img-outline: oklch(0 0 0 / 0.1);
+  --shadow-sm: 0 1px 2px #182d230d, 0 4px 12px #182d230f;
+  --shadow-md: 0 2px 6px #182d2310, 0 14px 32px #182d2318;
+  --shadow-lg: 0 8px 24px #10241b1f, 0 24px 60px #10241b29;
+  --serif: 'Fraunces', Georgia, serif;
+  --sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --hand: 'Caveat', cursive;
+  --wide: min(92%, 1180px);
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  color-scheme: light;
+}
+
+/* Mode malam: atelier senja berbintang, permukaan berlapis dengan garis kuningan hangat */
+:root.dark {
+  --paper: #0c1512;
+  --vellum: #14231e;
+  --panel: #192b25;
+  --ink: #f6f1e5;
+  --green: #6ec89b;
+  --green-hover: #8ad8b0;
+  --muted: #b3c4bb;
+  --faint: #1f342c;
+  --line: rgba(232, 211, 168, 0.12);
+  --page-edge: rgba(232, 211, 168, 0.18);
+  --gold: #f5c265;
+  --art-gold: #e2bd78;
+  --art-leaf: #86b08a;
+  --danger: #f4a090;
+  --danger-bg: #3a1e1a;
+  --img-outline: oklch(1 0 0 / 0.1);
+  --shadow-sm: 0 1px 2px #02080660, 0 4px 14px #02080655;
+  --shadow-md: 0 4px 10px #02080660, 0 16px 36px #02080670;
+  --shadow-lg: 0 10px 28px #02080680, 0 28px 64px #02080690;
+  color-scheme: dark;
+}
+
+/* Matikan transisi sesaat saat ganti tema agar warna tidak meleber */
+.no-transitions *,
+.no-transitions *::before,
+.no-transitions *::after {
+  transition: none !important;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 15px/1.6 var(--sans);
+  -webkit-font-smoothing: antialiased;
+  min-height: 100svh;
+  overflow-x: clip;
+}
+
+h1, h2, h3, p, figure { margin: 0; }
+h1, h2, h3, .brand-name {
+  font-family: var(--serif);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+}
+a { color: inherit; text-decoration: none; }
+button, input, select { font: inherit; color: inherit; }
+button {
+  border: none;
+  background: none;
+  cursor: pointer;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+::selection { background: #ffdd90; color: #183930; }
+
+.icon {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+.wrap { width: var(--wide); margin-inline: auto; }
+.tabular { font-variant-numeric: tabular-nums; }
+
+/* Indikator progres gulir tipis di tepi atas */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 60;
+  background: transparent;
+  pointer-events: none;
+}
+.scroll-progress-bar {
+  height: 100%;
+  width: 100%;
+  background: var(--green);
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+/* Header */
+.site-header {
+  position: relative;
+  z-index: 30;
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+}
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 74px;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+.brand-mark {
+  display: block;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  filter: drop-shadow(0 1px 2px #182d2322);
+}
+.brand-text { display: flex; flex-direction: column; gap: 1px; }
+.brand-name { font-size: 21px; line-height: 1; }
+.brand-name::after { content: "."; color: var(--gold); }
+.brand-sub { font-size: 12px; color: var(--muted); line-height: 1.2; }
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 40px;
+  padding: 0 14px 0 11px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  font-size: 13.5px;
+  font-weight: 600;
+  transition: background-color 150ms var(--ease-out), border-color 150ms var(--ease-out), transform 150ms var(--ease-out);
+}
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--ink);
+  transition: background-color 150ms var(--ease-out), border-color 150ms var(--ease-out), color 150ms var(--ease-out), transform 150ms var(--ease-out);
+}
+.icon-btn[aria-pressed="true"].motion-btn {
+  background: var(--green);
+  color: var(--paper);
+  border-color: transparent;
+}
+.nav-back:not(:disabled):active,
+.icon-btn:not(:disabled):active,
+.btn:not(:disabled):active,
+.pill:not(:disabled):active {
+  transform: scale(0.96);
+}
+@media (hover: hover) {
+  .nav-back:hover, .icon-btn:hover {
+    border-color: color-mix(in srgb, var(--green) 48%, transparent);
+    background: var(--faint);
+  }
+  .icon-btn[aria-pressed="true"].motion-btn:hover {
+    background: var(--green-hover);
+  }
+}
+
+/* Hero editorial berlapis — 5 depth planes yang bergerak alami */
+.hero {
+  position: relative;
+  margin-top: 22px;
+  border-radius: 26px;
+  border: 1px solid var(--page-edge);
+  background: var(--vellum);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  min-height: clamp(300px, 36vw, 410px);
+  display: flex;
+  align-items: center;
+  --px: 0px;
+  --py: 0px;
+}
+.hero-scene {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+/* Layer 1: Langit & Lembah jauh — animasi GPU transform agar tepi kanan tidak pernah terbuka */
+.hero-layer-sky {
+  position: absolute;
+  inset: -8% -8%;
+  background: url('./assets/layer-sky-valley.jpg') center center / cover no-repeat;
+  transform: translate3d(calc(var(--px) * 0.25), calc(var(--py) * 0.2), 0) scale(1.06);
+  transition: transform 280ms var(--ease-out), filter 300ms var(--ease-out);
+}
+.full-motion .hero-layer-sky {
+  animation: skyBreeze 32s ease-in-out infinite alternate;
+}
+@keyframes skyBreeze {
+  from { transform: translate3d(calc(var(--px) * 0.25 - 1.5%), calc(var(--py) * 0.2), 0) scale(1.07); }
+  to { transform: translate3d(calc(var(--px) * 0.25 + 1.5%), calc(var(--py) * 0.2 - 1%), 0) scale(1.09); }
+}
+/* Layer 2: Scrim keterbacaan kiri + efek senja mode gelap */
+.hero-scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(95deg, var(--vellum) 0%, color-mix(in srgb, var(--vellum) 96%, transparent) 38%, color-mix(in srgb, var(--vellum) 56%, transparent) 58%, transparent 82%);
+}
+/* Langit malam: gradasi senja nila, bulan, kabut cakrawala, dan siluet lembah samar */
+:root.dark .hero-layer-sky {
+  background:
+    linear-gradient(0deg, #f3d9a21f 0%, transparent 26%),
+    radial-gradient(circle at 63% 20%, #fff6dc 0 1.3%, #ffe7ad55 2.2%, #ffe7ad14 7%, transparent 12%),
+    linear-gradient(180deg, #19204c 0%, #1a2d54 32%, #1b3f4a 60%, #11261f 100%);
+}
+:root.dark .hero-layer-sky::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url('./assets/layer-sky-valley.jpg') center center / cover no-repeat;
+  mix-blend-mode: luminosity;
+  opacity: 0.2;
+  -webkit-mask-image: linear-gradient(180deg, transparent 38%, #000 74%);
+  mask-image: linear-gradient(180deg, transparent 38%, #000 74%);
+}
+.hero-stars { position: absolute; inset: 0; display: none; pointer-events: none; }
+:root.dark .hero-stars { display: block; }
+.hero-stars::before,
+.hero-stars::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 48% 9%, #fff 0 1px, transparent 1.6px),
+    radial-gradient(circle at 56% 30%, #fff 0 1.2px, transparent 1.8px),
+    radial-gradient(circle at 71% 8%, #fff 0 1px, transparent 1.6px),
+    radial-gradient(circle at 77% 26%, #fff3c8 0 1.4px, transparent 2px),
+    radial-gradient(circle at 86% 12%, #fff 0 1px, transparent 1.6px),
+    radial-gradient(circle at 93% 34%, #fff 0 1.1px, transparent 1.7px),
+    radial-gradient(circle at 67% 42%, #fff 0 0.9px, transparent 1.5px),
+    radial-gradient(circle at 52% 48%, #fff 0 0.9px, transparent 1.5px),
+    radial-gradient(circle at 40% 20%, #fff 0 0.8px, transparent 1.4px),
+    radial-gradient(circle at 97% 6%, #fff 0 1px, transparent 1.6px);
+}
+.hero-stars::after {
+  background-image:
+    radial-gradient(circle at 51% 18%, #fff 0 1.3px, transparent 2px),
+    radial-gradient(circle at 60% 6%, #fff3c8 0 1px, transparent 1.6px),
+    radial-gradient(circle at 74% 36%, #fff 0 1px, transparent 1.6px),
+    radial-gradient(circle at 82% 4%, #fff 0 1.2px, transparent 1.8px),
+    radial-gradient(circle at 89% 22%, #fff 0 1px, transparent 1.6px),
+    radial-gradient(circle at 63% 52%, #fff 0 0.8px, transparent 1.4px),
+    radial-gradient(circle at 44% 36%, #fff 0 0.8px, transparent 1.4px),
+    radial-gradient(circle at 95% 46%, #fff 0 0.9px, transparent 1.5px);
+  opacity: 0.55;
+}
+.full-motion .hero-stars::after { animation: starTwinkle 3.2s ease-in-out infinite alternate; }
+.full-motion .hero-stars::before { animation: starTwinkle 4.6s ease-in-out infinite alternate-reverse; }
+@keyframes starTwinkle {
+  from { opacity: 0.25; }
+  to { opacity: 1; }
+}
+:root.dark .hero-scrim {
+  background: linear-gradient(95deg, var(--vellum) 0%, color-mix(in srgb, var(--vellum) 94%, transparent) 40%, color-mix(in srgb, var(--vellum) 55%, transparent) 60%, transparent 84%);
+}
+/* Layer 3: Meja dekorasi midground + pendar lampu kuningan */
+.hero-layer-table-wrap {
+  position: absolute;
+  right: -12px;
+  bottom: -6px;
+  width: clamp(320px, 46%, 540px);
+  z-index: 2;
+  transform: translate3d(calc(var(--px) * 0.55), calc(var(--py) * 0.4), 0);
+  transition: transform 240ms var(--ease-out);
+}
+.hero-layer-table {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 8px 18px #182d2320);
+}
+:root.dark .hero-layer-table {
+  filter: brightness(0.97) saturate(1.05) drop-shadow(0 10px 22px #02080690);
+}
+.hero-lamp-glow {
+  position: absolute;
+  left: 36%;
+  top: -24%;
+  width: 44%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffe49c99 0%, #f5b94240 42%, transparent 72%);
+  mix-blend-mode: screen;
+  opacity: 0.55;
+  pointer-events: none;
+  z-index: 3;
+  transition: opacity 300ms var(--ease-out);
+}
+:root.dark .hero-lamp-glow {
+  opacity: 0.95;
+  background: radial-gradient(circle, #ffdf88cc 0%, #f2aa3666 44%, transparent 74%);
+}
+.full-motion .hero-lamp-glow {
+  animation: lampPulse 4.6s ease-in-out infinite alternate;
+}
+@keyframes lampPulse {
+  from { transform: scale(0.94); opacity: 0.48; }
+  to { transform: scale(1.08); opacity: 0.88; }
+}
+/* Layer 4: Maskot bebek yang melompat antar dekorasi (posisi diatur JS lewat left %) */
+.duck-runner {
+  position: absolute;
+  left: 8%;
+  bottom: 11%;
+  width: clamp(66px, 8.2vw, 102px);
+  z-index: 5;
+  transform: translateX(-50%);
+  pointer-events: auto;
+  cursor: pointer;
+  transition: left var(--travel, 0ms) cubic-bezier(0.45, 0.05, 0.55, 0.95);
+}
+.duck-flip { transition: transform 180ms var(--ease-out); }
+.duck-flip.is-left { transform: scaleX(-1); }
+.duck-hop { transform-origin: 50% 100%; }
+.hero-layer-duck {
+  display: block;
+  width: 100%;
+  height: auto;
+  transform-origin: 50% 92%;
+  filter: drop-shadow(0 6px 10px #182d2324);
+}
+.full-motion .hero-layer-duck {
+  animation: duckIdle 1.7s ease-in-out infinite alternate;
+}
+@keyframes duckIdle {
+  from { transform: translateY(0) rotate(-2deg) scale(1, 1); }
+  to { transform: translateY(-4px) rotate(2.5deg) scale(0.98, 1.03); }
+}
+.duck-bubble {
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  margin-bottom: 4px;
+  padding: 6px 11px;
+  border-radius: 14px 14px 14px 4px;
+  background: var(--panel);
+  border: 1px solid var(--page-edge);
+  box-shadow: var(--shadow-sm);
+  color: var(--ink);
+  font: 600 13px/1.25 var(--sans);
+  white-space: nowrap;
+  transform-origin: 0 100%;
+  transform: translateX(-12%);
+  animation: bubblePop 220ms var(--ease-out) both;
+  pointer-events: none;
+  z-index: 2;
+}
+.duck-bubble.is-left {
+  left: auto;
+  right: 50%;
+  border-radius: 14px 14px 4px 14px;
+  transform-origin: 100% 100%;
+  transform: translateX(12%);
+  animation-name: bubblePopLeft;
+}
+@keyframes bubblePopLeft {
+  from { opacity: 0; transform: translateX(12%) translateY(4px) scale(0.96); }
+  to { opacity: 1; transform: translateX(12%) translateY(0) scale(1); }
+}
+@keyframes bubblePop {
+  from { opacity: 0; transform: translateX(-12%) translateY(4px) scale(0.96); }
+  to { opacity: 1; transform: translateX(-12%) translateY(0) scale(1); }
+}
+/* Layer 5: Keranjang gantung & sulur pakis bergoyang di kanan atas */
+.hero-layer-vines-wrap {
+  position: absolute;
+  top: -10px;
+  right: clamp(8px, 3vw, 38px);
+  width: clamp(120px, 16vw, 198px);
+  /* Di belakang meja agar gelembung bicara bebek tidak tertutup sulur */
+  z-index: 1;
+  transform: translate3d(calc(var(--px) * 0.95), calc(var(--py) * 0.65), 0);
+  transition: transform 200ms var(--ease-out);
+}
+.hero-layer-vines {
+  width: 100%;
+  height: auto;
+  display: block;
+  transform-origin: 50% 0%;
+  filter: drop-shadow(0 8px 14px #182d2322);
+}
+:root.dark .hero-layer-vines {
+  filter: brightness(0.9) saturate(1.05) drop-shadow(0 8px 16px #02080680);
+}
+.full-motion .hero-layer-vines {
+  animation: vineSway 6.2s ease-in-out infinite alternate;
+}
+@keyframes vineSway {
+  from { transform: rotate(-4deg); }
+  to { transform: rotate(4deg); }
+}
+.hero-layer-vines-wrap { pointer-events: auto; cursor: pointer; }
+
+/* Properti meja yang bisa disentuh: dipotong di tepi belakang meja, bergoyang dari dasar */
+.hero-prop {
+  position: absolute;
+  display: block;
+  height: auto;
+  z-index: 2;
+  pointer-events: auto;
+  cursor: pointer;
+  transform-origin: 50% 100%;
+  -webkit-user-drag: none;
+  user-select: none;
+}
+.hero-prop-fern { z-index: 1; transform-origin: 57% 100%; }
+.full-motion .hero-prop-fern { animation: fernSway 4.8s ease-in-out infinite alternate; }
+@keyframes fernSway {
+  from { transform: rotate(-2.5deg); }
+  to { transform: rotate(3deg); }
+}
+:root.dark .hero-prop { filter: brightness(0.98) saturate(1.05); }
+/* Lampu kuningan: ketuk untuk mode lentera terang */
+.hero-lamp-beam {
+  position: absolute;
+  left: 41.9%;
+  top: 32%;
+  width: 32.6%;
+  height: 45%;
+  z-index: 3;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 0%, #ffd36b66 0%, #ffd36b26 45%, transparent 75%);
+  clip-path: polygon(20% 0, 80% 0, 100% 100%, 0 100%);
+  opacity: 0;
+  transition: opacity 300ms var(--ease-out);
+}
+:root.dark .hero-lamp-beam {
+  mix-blend-mode: screen;
+  background: radial-gradient(ellipse at 50% 0%, #ffe39dbb 0%, #ffcf6a44 45%, transparent 75%);
+}
+.lamp-bright .hero-lamp-beam { opacity: 1; }
+.hero-layer-table-wrap.lamp-bright .hero-lamp-glow { opacity: 1; transform: scale(1.3); }
+.full-motion .hero-layer-table-wrap.lamp-bright .hero-lamp-glow { animation: lampPulseBright 2.4s ease-in-out infinite alternate; }
+@keyframes lampPulseBright {
+  from { transform: scale(1.2); opacity: 0.85; }
+  to { transform: scale(1.38); opacity: 1; }
+}
+.lamp-bright .hero-prop-lamp { filter: brightness(1.08) saturate(1.1); }
+:root.dark .lamp-bright .hero-prop-lamp { filter: brightness(1) saturate(1.05); }
+
+/* Uap teh: kurva cat air yang naik pelan */
+.hero-steam {
+  position: absolute;
+  z-index: 3;
+  width: 7%;
+  height: auto;
+  pointer-events: none;
+  overflow: visible;
+  color: #fffaf0;
+  opacity: 0.55;
+}
+:root.dark .hero-steam { color: #f3ead2; opacity: 0.4; }
+.hero-steam path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 60 60;
+}
+.full-motion .hero-steam path {
+  animation: steamRise 3.4s ease-in-out infinite;
+  animation-delay: var(--sd, 0s);
+}
+@keyframes steamRise {
+  0% { stroke-dashoffset: 60; opacity: 0; transform: translateY(8px); }
+  35% { opacity: 1; }
+  100% { stroke-dashoffset: -60; opacity: 0; transform: translateY(-10px); }
+}
+
+/* Partikel reaksi (dibuat dan dihapus oleh JS) */
+.hero-fx { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
+.fx-bit {
+  position: absolute;
+  width: var(--fs, 14px);
+  height: var(--fs, 14px);
+  margin: calc(var(--fs, 14px) / -2) 0 0 calc(var(--fs, 14px) / -2);
+}
+.fx-bit svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.fx-puff {
+  border-radius: 50%;
+  background: radial-gradient(circle, #fffaf0 0%, #fffaf0aa 45%, transparent 72%);
+}
+/* Daun melayang & kunang-kunang senja (mode gelap) */
+.hero-leaf {
+  position: absolute;
+  right: var(--lx, 18%);
+  top: var(--ly, 22%);
+  width: var(--ls, 18px);
+  z-index: 1;
+  opacity: 0.72;
+}
+.full-motion .hero-leaf {
+  animation: leafDrift var(--lt, 9s) ease-in-out infinite alternate;
+  animation-delay: var(--ld, 0s);
+}
+@keyframes leafDrift {
+  0% { transform: translate3d(0, 0, 0) rotate(-18deg); }
+  50% { transform: translate3d(-26px, 14px, 0) rotate(12deg); }
+  100% { transform: translate3d(-48px, 26px, 0) rotate(-8deg); }
+}
+.hero-firefly {
+  position: absolute;
+  right: var(--fx, 20%);
+  top: var(--fy, 35%);
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #fff9b0;
+  box-shadow: 0 0 10px 3px #ffce54;
+  z-index: 2;
+  opacity: 0.72;
+  display: none;
+}
+:root.dark .hero-firefly { display: block; }
+:root.dark.full-motion .hero-firefly {
+  animation: fireflyFloat 4.2s ease-in-out infinite alternate;
+  animation-delay: var(--fd, 0s);
+}
+@keyframes fireflyFloat {
+  0% { opacity: 0.15; transform: translate3d(0, 12px, 0) scale(0.8); }
+  55% { opacity: 0.95; transform: translate3d(-12px, -14px, 0) scale(1.15); }
+  100% { opacity: 0.2; transform: translate3d(8px, -28px, 0) scale(0.85); }
+}
+.hero-content {
+  position: relative;
+  z-index: 3;
+  padding: clamp(28px, 4.2vw, 48px);
+  max-width: 540px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  pointer-events: none;
+}
+/* Teks tetap bisa dipilih; ruang kosong di sekitarnya meneruskan klik ke dekorasi hero */
+.hero-content > * { pointer-events: auto; }
+.hero-kicker {
+  font: 600 24px/1.1 var(--hand);
+  color: var(--green);
+}
+.hero h1 {
+  font-size: clamp(34px, 4.2vw, 54px);
+  color: var(--ink);
+}
+.hero-desc {
+  font-size: 15.5px;
+  color: var(--muted);
+  max-width: 46ch;
+  line-height: 1.65;
+}
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.hero-meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.hero-meta-item .icon { width: 16px; height: 16px; color: var(--green); }
+
+/* Animasi masuk hero bertahap (100ms stagger) */
+.full-motion .hero-stagger {
+  animation: heroEnter 300ms var(--ease-out) both;
+  animation-delay: var(--stagger, 0ms);
+}
+@keyframes heroEnter {
+  from { opacity: 0; transform: translateY(12px); filter: blur(4px); }
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+
+/* Sticky Toolbar Pencarian & Filter */
+.toolbar-wrap {
+  position: sticky;
+  top: 0;
+  z-index: 25;
+  margin-top: 24px;
+  padding-block: 12px;
+  background: color-mix(in srgb, var(--paper) 84%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+.toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.toolbar-top {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 10px;
+  align-items: center;
+}
+.search-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.search-box .search-icon {
+  position: absolute;
+  left: 14px;
+  color: var(--muted);
+  pointer-events: none;
+}
+.search-input {
+  width: 100%;
+  height: 44px;
+  padding: 0 38px 0 42px;
+  border-radius: 12px;
+  border: 1px solid var(--page-edge);
+  background: var(--panel);
+  font-size: 14.5px;
+  transition: border-color 150ms var(--ease-out), box-shadow 150ms var(--ease-out);
+}
+.search-input::placeholder { color: var(--muted); opacity: 0.85; }
+.search-input:focus {
+  outline: none;
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--green) 22%, transparent);
+}
+.search-clear {
+  position: absolute;
+  right: 6px;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out);
+}
+@media (hover: hover) {
+  .search-clear:hover { background: var(--faint); color: var(--ink); }
+}
+
+.sort-select {
+  height: 44px;
+  line-height: 42px;
+  padding: 0 36px 0 14px;
+  border-radius: 12px;
+  border: 1px solid var(--page-edge);
+  background-color: var(--panel);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2343584d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 16px 16px;
+}
+:root.dark .sort-select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23c2d4c9' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+
+.stock-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 1px solid var(--page-edge);
+  background: var(--panel);
+  font-size: 13.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color 150ms var(--ease-out), border-color 150ms var(--ease-out), color 150ms var(--ease-out), transform 150ms var(--ease-out);
+}
+.stock-toggle[aria-pressed="true"] {
+  background: var(--faint);
+  border-color: var(--green);
+  color: var(--green);
+}
+.stock-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--muted);
+  opacity: 0.5;
+  transition: background-color 150ms var(--ease-out), opacity 150ms var(--ease-out);
+}
+.stock-toggle[aria-pressed="true"] .stock-dot {
+  background: var(--green);
+  opacity: 1;
+}
+
+/* Tab kategori dengan indikator geser */
+.toolbar-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+/* Kategori: tombol pill mandiri dengan jarak, ruang cukup agar cincin fokus tidak terpotong */
+.cat-tabs-scroll {
+  position: relative;
+  overflow-x: auto;
+  scrollbar-width: none;
+  max-width: 100%;
+  padding: 6px 6px 6px 4px;
+  margin: -6px -6px -6px -4px;
+}
+.cat-tabs-scroll::-webkit-scrollbar { display: none; }
+.cat-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--page-edge);
+  background: var(--panel);
+  box-shadow: var(--shadow-sm);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+  transition: background-color 150ms var(--ease-out), border-color 150ms var(--ease-out), color 150ms var(--ease-out), transform 150ms var(--ease-out);
+}
+@media (hover: hover) {
+  .pill:not(.active):hover {
+    background: var(--faint);
+    border-color: color-mix(in srgb, var(--green) 45%, var(--page-edge));
+  }
+}
+.pill.active {
+  background: var(--green);
+  border-color: var(--green);
+  color: var(--paper);
+}
+.pill-count {
+  min-width: 22px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  display: inline-grid;
+  place-items: center;
+  font-size: 11.5px;
+  font-weight: 700;
+  background: var(--faint);
+  color: var(--muted);
+}
+.pill.active .pill-count {
+  background: color-mix(in srgb, var(--paper) 22%, transparent);
+  color: var(--paper);
+}
+.result-summary {
+  font-size: 13px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* Grid Produk */
+.catalog-section { padding-block: 28px 64px; }
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  transition: opacity 150ms var(--ease-out);
+}
+/* Saat data live diperbarui, grid lama meredup sebentar alih-alih menghilang */
+.product-grid.is-refreshing { opacity: 0.62; transition-delay: 120ms; }
+
+/* Pilihan bahasa ID | EN */
+.lang-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 40px;
+  padding: 3px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+.lang-toggle button {
+  min-width: 34px;
+  height: 32px;
+  padding: 0 8px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+  transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out), transform 150ms var(--ease-out);
+}
+.lang-toggle button[aria-pressed="true"] { background: var(--green); color: var(--paper); }
+.lang-toggle button:not(:disabled):active { transform: scale(0.96); }
+@media (hover: hover) {
+  .lang-toggle button[aria-pressed="false"]:hover { background: var(--faint); color: var(--ink); }
+}
+
+/* Kartu Produk — concentric radius: outer 18px = padding 10px + inner 8px */
+.product-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--panel);
+  border: 1px solid var(--page-edge);
+  border-radius: 18px;
+  padding: 10px;
+  box-shadow: var(--shadow-sm);
+  transition: transform 220ms var(--ease-out), box-shadow 220ms var(--ease-out), border-color 220ms var(--ease-out);
+}
+@media (hover: hover) {
+  .product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+    border-color: color-mix(in srgb, var(--green) 45%, var(--page-edge));
+  }
+}
+
+.card-media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--faint);
+  cursor: pointer;
+}
+/* Mode malam: ceruk etalase hangat agar foto produk terlihat sengaja disorot */
+:root.dark .card-media,
+:root.dark .modal-main-img,
+:root.dark .thumb-btn {
+  background: radial-gradient(120% 95% at 50% 28%, #2c4037 0%, #1f3029 55%, #18251f 100%);
+  box-shadow: inset 0 0 0 1px rgba(232, 211, 168, 0.1), inset 0 -18px 30px #0c151255;
+}
+:root.dark .img-fallback { background: radial-gradient(120% 95% at 50% 28%, #2c4037 0%, #18251f 100%); }
+.card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  outline: 1px solid var(--img-outline);
+  outline-offset: -1px;
+  transition: transform 320ms var(--ease-out), opacity 300ms var(--ease-out);
+}
+
+/* Foto muncul halus setelah termuat; fallback botani bila CDN gagal */
+.img-fade { opacity: 0; transition: opacity 300ms var(--ease-out); }
+.img-fade.is-loaded { opacity: 1; }
+.img-fallback {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--art-leaf) 12%, var(--faint));
+  color: var(--art-leaf);
+}
+.img-fallback svg { width: min(46%, 120px); height: auto; }
+
+/* Kartu masuk sekali saat data tiba; menyaring tetap instan */
+.full-motion .product-grid.is-entering .product-card {
+  animation: cardEnter 320ms var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 45ms);
+}
+@keyframes cardEnter {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (hover: hover) {
+  .product-card:hover .card-media img { transform: scale(1.04); }
+}
+
+.card-badges {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  right: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 6px;
+  pointer-events: none;
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.2;
+  backdrop-filter: blur(8px);
+}
+.badge-cat {
+  background: color-mix(in srgb, var(--vellum) 88%, transparent);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+.badge-out {
+  background: var(--danger-bg);
+  color: var(--danger);
+  border: 1px solid color-mix(in srgb, var(--danger) 30%, transparent);
+}
+.badge-low {
+  background: color-mix(in srgb, var(--gold) 22%, var(--vellum));
+  color: var(--ink);
+  border: 1px solid color-mix(in srgb, var(--gold) 45%, transparent);
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 14px 6px 6px;
+  gap: 8px;
+}
+.card-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.rating svg { width: 14px; height: 14px; fill: var(--gold); stroke: var(--gold); }
+
+.card-title {
+  font-family: var(--serif);
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.22;
+  color: var(--ink);
+  cursor: pointer;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+@media (hover: hover) {
+  .card-title:hover { color: var(--green); }
+}
+
+.card-desc {
+  font-size: 13.5px;
+  color: var(--muted);
+  line-height: 1.55;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.card-footer {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.price-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.price {
+  font-family: var(--serif);
+  font-size: 21px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.stock-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.stock-label.out { color: var(--danger); }
+
+.card-actions {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 16px;
+  border-radius: 11px;
+  font-size: 13.5px;
+  font-weight: 700;
+  transition: background-color 150ms var(--ease-out), border-color 150ms var(--ease-out), color 150ms var(--ease-out), transform 150ms var(--ease-out);
+}
+.btn-primary {
+  background: var(--green);
+  color: var(--paper);
+}
+@media (hover: hover) {
+  .btn-primary:not(:disabled):hover { background: var(--green-hover); }
+}
+.btn-primary:disabled {
+  background: var(--faint);
+  color: var(--muted);
+  cursor: not-allowed;
+  opacity: 0.8;
+}
+.btn-ghost {
+  border: 1px solid var(--page-edge);
+  background: var(--vellum);
+  color: var(--ink);
+  padding: 0 12px;
+}
+@media (hover: hover) {
+  .btn-ghost:hover {
+    background: var(--faint);
+    border-color: color-mix(in srgb, var(--green) 42%, transparent);
+  }
+}
+
+/* Skeleton Loading State */
+.skeleton-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.skel {
+  border-radius: 8px;
+  background: linear-gradient(100deg, var(--faint) 30%, color-mix(in srgb, var(--vellum) 75%, var(--faint)) 50%, var(--faint) 70%);
+  background-size: 220% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+.skel-img { aspect-ratio: 4 / 3; width: 100%; }
+.skel-line { height: 14px; width: 60%; }
+.skel-title { height: 22px; width: 88%; }
+.skel-price { height: 26px; width: 46%; margin-top: 8px; }
+.skel-btn { height: 42px; width: 100%; border-radius: 11px; }
+@keyframes shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -20% 0; }
+}
+
+/* State Kosong & Error */
+.state-card {
+  max-width: 500px;
+  margin: 36px auto;
+  padding: 32px 28px;
+  border-radius: 22px;
+  border: 1px solid var(--page-edge);
+  background: var(--panel);
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.state-art {
+  width: 172px;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 14px #182d2318);
+}
+.state-card h2 { font-size: 24px; }
+.state-card p { font-size: 14.5px; color: var(--muted); max-width: 38ch; }
+.state-actions { display: flex; gap: 10px; margin-top: 6px; flex-wrap: wrap; justify-content: center; }
+
+/* Modal Quick-View */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: color-mix(in srgb, #0b1b15 62%, transparent);
+  backdrop-filter: blur(6px);
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  animation: fadeIn 200ms var(--ease-out) both;
+}
+.modal-panel {
+  width: min(100%, 820px);
+  max-height: min(90svh, 760px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--panel);
+  border: 1px solid var(--page-edge);
+  border-radius: 24px;
+  box-shadow: var(--shadow-lg);
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  position: relative;
+  animation: modalEnter 320ms var(--ease-out) both;
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes modalEnter {
+  from { opacity: 0; transform: translateY(10px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 3;
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  border: 1px solid var(--page-edge);
+  background: color-mix(in srgb, var(--panel) 90%, transparent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink);
+  transition: background-color 150ms var(--ease-out), transform 150ms var(--ease-out);
+}
+@media (hover: hover) {
+  .modal-close:hover { background: var(--faint); }
+}
+.modal-close:active { transform: scale(0.96); }
+
+.modal-gallery {
+  padding: 18px;
+  background: var(--vellum);
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.modal-main-img {
+  aspect-ratio: 4 / 3;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--faint);
+}
+.modal-main-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  outline: 1px solid var(--img-outline);
+  outline-offset: -1px;
+}
+.modal-thumbs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+}
+.thumb-btn {
+  width: 58px;
+  height: 46px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 2px solid transparent;
+  background: var(--faint);
+  flex-shrink: 0;
+  transition: border-color 150ms var(--ease-out), transform 150ms var(--ease-out);
+}
+.thumb-btn.active { border-color: var(--green); }
+.thumb-btn img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.thumb-btn .img-fallback svg { width: 60%; }
+
+.modal-info {
+  padding: 26px 26px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.modal-cat { font-size: 12.5px; font-weight: 700; color: var(--green); }
+.modal-info h2 { font-size: 27px; padding-right: 30px; }
+.modal-price { font-family: var(--serif); font-size: 28px; font-weight: 700; color: var(--ink); }
+.modal-usd-note { font-size: 12px; color: var(--muted); margin-top: -8px; }
+.modal-desc { font-size: 14.5px; color: var(--muted); line-height: 1.68; }
+
+.modal-specs {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--faint);
+  font-size: 13px;
+}
+.modal-specs span { color: var(--muted); display: block; font-size: 11.5px; }
+.modal-specs strong { color: var(--ink); }
+.modal-specs strong.is-out { color: var(--danger); }
+.qty-label { font-size: 13.5px; font-weight: 600; }
+
+.qty-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 4px;
+}
+.qty-stepper {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--page-edge);
+  border-radius: 10px;
+  background: var(--vellum);
+  overflow: hidden;
+}
+.qty-stepper button:disabled { opacity: 0.4; cursor: not-allowed; }
+.qty-stepper button {
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+.qty-stepper span {
+  min-width: 34px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 14px;
+}
+.modal-cta-group {
+  margin-top: auto;
+  padding-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Strip catatan perkamen: simulasi aktif atau sebagian kategori gagal */
+.catalog-section { scroll-margin-top: 150px; }
+.notice-strip {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 12px;
+  margin-bottom: 20px;
+  padding: 10px 10px 10px 14px;
+  border-radius: 14px;
+  border: 1px dashed color-mix(in srgb, var(--art-gold) 60%, transparent);
+  background: color-mix(in srgb, var(--gold) 9%, var(--vellum));
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+.notice-strip > .icon { color: var(--art-gold); }
+.notice-strip p { flex: 1 1 240px; min-width: 0; }
+.notice-reset {
+  height: 36px;
+  padding: 0 13px;
+  border-radius: 10px;
+  border: 1px solid var(--page-edge);
+  background: var(--panel);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background-color 150ms var(--ease-out), transform 150ms var(--ease-out);
+}
+.notice-reset:active { transform: scale(0.96); }
+@media (hover: hover) {
+  .notice-reset:hover { background: var(--faint); }
+}
+
+.sheet-handle { display: none; }
+
+/* Footer */
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding: 22px 0 32px;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.footer-links { display: flex; align-items: center; gap: 18px; }
+.footer-links a { font-weight: 600; color: var(--green); }
+@media (hover: hover) {
+  .footer-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
+}
+
+/* Toast ringan */
+.toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 70;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 13.5px;
+  font-weight: 600;
+  box-shadow: var(--shadow-md);
+  animation: toastIn 220ms var(--ease-out) both;
+}
+@keyframes toastIn {
+  from { opacity: 0; transform: translate(-50%, 10px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+/* Reduced Motion */
+html:not(.full-motion) *,
+html:not(.full-motion) *::before,
+html:not(.full-motion) *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* Responsif */
+@media (max-width: 980px) {
+  .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .toolbar-top { grid-template-columns: 1fr 1fr; }
+  .search-box { grid-column: 1 / -1; }
+  .hero { min-height: 290px; align-items: flex-start; }
+  .hero-content { padding-bottom: 130px; }
+  .hero-layer-table-wrap { width: 290px; right: -8px; bottom: -10px; opacity: 0.92; }
+  .hero-layer-vines-wrap { width: 105px; right: 4px; top: -8px; }
+  .duck-runner { width: 58px; }
+  .duck-bubble { font-size: 12px; padding: 5px 9px; }
+  .hero-scrim {
+    background: linear-gradient(180deg, color-mix(in srgb, var(--vellum) 95%, transparent) 0%, color-mix(in srgb, var(--vellum) 88%, transparent) 58%, color-mix(in srgb, var(--vellum) 36%, transparent) 100%);
+  }
+  .modal-panel { grid-template-columns: 1fr; }
+  .modal-gallery { border-right: 0; border-bottom: 1px solid var(--line); }
+  .nav-back span { display: none; }
+  .nav-back { padding: 0 11px; }
+}
+@media (max-width: 540px) {
+  .product-grid { grid-template-columns: 1fr; gap: 16px; }
+  .toolbar-top { grid-template-columns: minmax(0, 1fr) auto; }
+  .sort-select { min-width: 0; width: 100%; text-overflow: ellipsis; }
+  .brand-sub { display: none; }
+  .header-actions { gap: 6px; }
+  .lang-toggle button { min-width: 30px; padding: 0 6px; }
+  .catalog-section { scroll-margin-top: 170px; }
+  /* Hero ponsel: jaga teks bersih dari keranjang gantung dan partikel */
+  .hero-kicker { margin-right: 76px; }
+  .hero-layer-vines-wrap { width: 92px; right: 2px; }
+  .hero-leaf, :root.dark .hero-firefly:nth-of-type(n+3) { display: none; }
+
+  /* Modal menjadi bottom sheet di ponsel */
+  .modal-backdrop { place-items: end stretch; padding: 0; }
+  .modal-panel {
+    width: 100%;
+    max-height: 92svh;
+    border-radius: 24px 24px 0 0;
+    border-bottom: 0;
+    padding-bottom: env(safe-area-inset-bottom);
+    animation: sheetEnter 420ms var(--ease-out) both;
+  }
+  .sheet-handle {
+    display: block;
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    width: 40px;
+    height: 4px;
+    margin-left: -20px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--ink) 22%, transparent);
+    z-index: 3;
+  }
+  .modal-gallery { padding: 22px 14px 12px; }
+  .modal-info { padding: 18px 18px 22px; }
+  .modal-info h2 { font-size: 24px; padding-right: 0; }
+  .modal-close { top: 26px; right: 22px; }
+}
+/* Ponsel sempit: logo saja agar tombol header tidak menindih nama merek */
+@media (max-width: 400px) {
+  .brand-text { display: none; }
+}
+@keyframes sheetEnter {
+  from { opacity: 0; transform: translateY(60%); }
+  to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="./softscape-api.js"></script>
+<script>
+'use strict';
+(function () {
+  const { useState, useEffect, useLayoutEffect, useMemo, useRef, useCallback, useDeferredValue } = React;
+  const h = React.createElement;
+
+  // Cadangan ringkas bila softscape-api.js tidak ikut termuat (mis. file dibuka sendirian).
+  function createFallbackApi() {
+    const WHATSAPP_NUMBER = '6289652646027';
+    const USD_TO_IDR = 16000;
+    const CATEGORIES = [
+      { slug: 'all', label: 'Semua' },
+      { slug: 'home-decoration', label: 'Hiasan Ruang' },
+      { slug: 'furniture', label: 'Perabotan Kayu' },
+      { slug: 'kitchen-accessories', label: 'Dapur & Seduh' },
+      { slug: 'fragrances', label: 'Aroma Ruang' }
+    ];
+    const CATEGORY_MAP = Object.fromEntries(CATEGORIES.map(c => [c.slug, c.label]));
+    const toIdr = (usd) => {
+      const n = Number(usd);
+      const raw = Math.round(((n > 0 ? n : 0) * USD_TO_IDR) / 1000) * 1000;
+      return 'Rp' + new Intl.NumberFormat('id-ID').format(raw);
+    };
+    const buildWhatsAppUrl = (product, qty) => {
+      const count = Math.max(1, Math.floor(Number(qty) || 1));
+      const message = product.stock > 0
+        ? 'Halo Softscape Deco, saya tertarik memesan ' + product.title + ' (' + count + 'x, estimasi ' + toIdr(product.price * count) + '). Apakah stoknya masih tersedia?'
+        : 'Halo Softscape Deco, saya melihat ' + product.title + ' sedang habis. Mohon kabari jika sudah restock ya.';
+      return 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(message);
+    };
+    async function fetchCatalog({ signal, search = location.search } = {}) {
+      const sim = new URLSearchParams(search).get('simulasi') || '';
+      if (sim === 'error') throw new Error('Simulasi: server katalog sengaja tidak merespons.');
+      if (sim === 'empty') return { products: [], fromCache: false, warnings: [], simulated: 'empty' };
+      const slugs = CATEGORIES.slice(1).map(c => c.slug);
+      const settled = await Promise.allSettled(slugs.map(slug =>
+        fetch('https://dummyjson.com/products/category/' + slug + '?limit=12', { signal })
+          .then(res => { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
+      ));
+      const products = [];
+      const warnings = [];
+      settled.forEach((r, i) => {
+        if (r.status === 'fulfilled' && Array.isArray(r.value.products)) products.push(...r.value.products);
+        else warnings.push('Kategori ' + CATEGORY_MAP[slugs[i]] + ' gagal dimuat.');
+      });
+      if (!products.length) throw new Error('Semua kategori katalog gagal dimuat.');
+      if (sim === 'habis') products.slice(0, 2).forEach(p => { p.stock = 0; });
+      return { products, fromCache: false, warnings, simulated: sim === 'habis' ? 'habis' : null };
+    }
+    function filterAndSortProducts(list, { query = '', category = 'all', sortBy = 'popular', inStockOnly = false } = {}) {
+      const q = query.trim().toLowerCase();
+      const out = list.filter(p => {
+        if (category !== 'all' && p.category !== category) return false;
+        if (inStockOnly && p.stock <= 0) return false;
+        if (!q) return true;
+        return (p.title + ' ' + (p.description || '') + ' ' + (p.brand || '') + ' ' + (CATEGORY_MAP[p.category] || '')).toLowerCase().includes(q);
+      });
+      if (sortBy === 'price-asc') out.sort((a, b) => a.price - b.price);
+      else if (sortBy === 'price-desc') out.sort((a, b) => b.price - a.price);
+      else if (sortBy === 'name-asc') out.sort((a, b) => a.title.localeCompare(b.title));
+      else out.sort((a, b) => b.rating - a.rating || a.id - b.id);
+      return out;
+    }
+    function readUrlState(search) {
+      const p = new URLSearchParams(search || '');
+      return {
+        query: p.get('q') || '',
+        category: p.get('kategori') || 'all',
+        sortBy: p.get('urut') || 'popular',
+        inStockOnly: p.get('stok') === '1',
+        productId: Number(p.get('produk')) || null,
+        simulasi: p.get('simulasi') || ''
+      };
+    }
+    function writeUrlState(s) {
+      try {
+        const url = new URL(location.href);
+        const set = (k, v) => (v ? url.searchParams.set(k, v) : url.searchParams.delete(k));
+        set('q', s.query && s.query.trim());
+        set('kategori', s.category !== 'all' && s.category);
+        set('urut', s.sortBy !== 'popular' && s.sortBy);
+        set('stok', s.inStockOnly && '1');
+        set('produk', s.productId && String(s.productId));
+        set('simulasi', s.simulasi);
+        history.replaceState(history.state, '', url.pathname + url.search + url.hash);
+      } catch (e) {}
+    }
+    return { WHATSAPP_NUMBER, USD_TO_IDR, CATEGORIES, CATEGORY_MAP, toIdr, buildWhatsAppUrl, fetchCatalog, filterAndSortProducts, readUrlState, writeUrlState };
+  }
+
+  const API = window.SoftscapeAPI || createFallbackApi();
+  const { CATEGORIES, CATEGORY_MAP, toIdr, buildWhatsAppUrl, fetchCatalog, filterAndSortProducts, readUrlState, writeUrlState } = API;
+  const CATEGORY_EN = { all: 'All', 'home-decoration': 'Home Decor', furniture: 'Wood Furniture', 'kitchen-accessories': 'Kitchen & Brew', fragrances: 'Home Fragrances' };
+  const getCategories = (lang) => (API.getCategories ? API.getCategories(lang)
+    : CATEGORIES.map(c => ({ slug: c.slug, label: lang === 'en' ? CATEGORY_EN[c.slug] : c.label })));
+  const categoryLabel = (slug, lang) => (API.getCategoryLabel ? API.getCategoryLabel(slug, lang)
+    : (lang === 'en' ? CATEGORY_EN[slug] : CATEGORY_MAP[slug]) || slug);
+  const localize = (p, lang) => (p && API.localizeProduct ? API.localizeProduct(p, lang) : p);
+  const fetchProductById = API.fetchProductById || (() => Promise.resolve(null));
+
+  const SORTS = ['popular', 'price-asc', 'price-desc', 'name-asc'];
+
+  // Tautan balik ke situs portofolio (proyek terpisah). Ganti dengan URL Vercel portofolio saat rilis.
+  const PORTFOLIO_SITE_URL = 'https://cv-landing-page-roan.vercel.app/';
+
+  // Panggung hero: koordinat dalam piksel gambar meja asli (860x428).
+  const TABLE_W = 860;
+  const TABLE_H = 428;
+  const pctX = (v) => (v / TABLE_W * 100).toFixed(3) + '%';
+  const pctY = (v) => (v / TABLE_H * 100).toFixed(3) + '%';
+  const PROP_LAYERS = [
+    { id: 'fern', group: 'vases', x: 308, y: 135, w: 170 },
+    { id: 'lamp', group: 'lamp', x: 411, y: 4, w: 180 },
+    { id: 'basket', group: 'basket', x: 89, y: 183, w: 206 },
+    { id: 'vases', group: 'vases', x: 299, y: 241, w: 147 },
+    { id: 'teapot', group: 'teapot', x: 542, y: 201, w: 235 }
+  ];
+  const STOPS = {
+    basket: { x: 60, face: 1 },
+    vases: { x: 296, face: 1 },
+    lamp: { x: 446, face: 1 },
+    teapot: { x: 770, face: -1 },
+    vines: { x: 742, face: 1 },
+    duck: {}
+  };
+  const ROUTINE = ['vases', 'lamp', 'teapot', 'vines', 'basket'];
+  const HOP_MS = 380;
+  const HOP_FRAMES = [
+    { transform: 'translateY(0) scale(1.06, 0.92)' },
+    { offset: 0.2, transform: 'translateY(-18%) scale(0.94, 1.08)' },
+    { offset: 0.5, transform: 'translateY(-27%) scale(1, 1)' },
+    { offset: 0.82, transform: 'translateY(-3%) scale(1.02, 0.98)' },
+    { transform: 'translateY(0) scale(1.08, 0.9)' }
+  ];
+  const FX_SVG = {
+    leaf: '<svg viewBox="0 0 40 22"><path d="M1 21Q4-6 39 2 25 26 1 21" fill="#8aa45e"/><path d="M0 21Q11 12 32 5" stroke="#3c5633" stroke-width="1.4" fill="none"/></svg>',
+    spark: '<svg viewBox="0 0 20 20"><path d="M10 0c1 6 4 9 10 10-6 1-9 4-10 10-1-6-4-9-10-10 6-1 9-4 10-10Z" fill="#f5c451"/></svg>',
+    drop: '<svg viewBox="0 0 14 20"><path d="M7 0C9 6 14 10 14 13.5A7 7 0 0 1 0 13.5C0 10 5 6 7 0Z" fill="#a8d8e8"/></svg>'
+  };
+
+  // Partikel sekali jalan untuk reaksi properti; dihapus otomatis setelah selesai.
+  function burst(container, xp, yp, kind, n) {
+    if (!container || !container.animate) return;
+    for (let i = 0; i < n; i++) {
+      const bit = document.createElement('span');
+      const isLeaf = kind === 'leaf' || kind === 'leafdrop';
+      bit.className = 'fx-bit' + (kind === 'puff' ? ' fx-puff' : '');
+      bit.style.left = xp + '%';
+      bit.style.top = yp + '%';
+      const size = kind === 'puff' ? 26 + Math.random() * 24 : kind === 'spark' ? 9 + Math.random() * 9 : 12 + Math.random() * 9;
+      bit.style.setProperty('--fs', size.toFixed(1) + 'px');
+      if (kind !== 'puff') bit.innerHTML = FX_SVG[isLeaf ? 'leaf' : kind];
+      container.appendChild(bit);
+      const spread = (Math.random() - 0.5);
+      let frames;
+      let duration = 900;
+      if (kind === 'leafdrop') {
+        const sway = 18 + Math.random() * 22;
+        frames = [
+          { transform: 'translate(0, 0) rotate(0deg)', opacity: 0 },
+          { offset: 0.12, opacity: 1 },
+          { offset: 0.4, transform: 'translate(' + sway + 'px, 46px) rotate(70deg)' },
+          { offset: 0.7, transform: 'translate(' + (-sway) + 'px, 92px) rotate(-30deg)', opacity: 1 },
+          { transform: 'translate(' + (sway * 0.5) + 'px, 140px) rotate(40deg)', opacity: 0 }
+        ];
+        duration = 1700 + Math.random() * 500;
+      } else if (kind === 'puff') {
+        frames = [
+          { transform: 'translate(0, 0) scale(0.5)', opacity: 0 },
+          { offset: 0.2, opacity: 0.9 },
+          { transform: 'translate(' + (spread * 40) + 'px, ' + (-70 - Math.random() * 40) + 'px) scale(1.7)', opacity: 0 }
+        ];
+        duration = 1300 + Math.random() * 400;
+      } else {
+        const ang = -Math.PI / 2 + spread * 2.6;
+        const dist = 36 + Math.random() * 34;
+        const dx = Math.cos(ang) * dist;
+        const dy = Math.sin(ang) * dist;
+        const fall = kind === 'spark' ? 0 : 34;
+        frames = [
+          { transform: 'translate(0, 0) scale(0.4) rotate(0deg)', opacity: 0 },
+          { offset: 0.15, opacity: 1 },
+          { offset: 0.55, transform: 'translate(' + dx + 'px, ' + dy + 'px) scale(1) rotate(' + (spread * 160) + 'deg)', opacity: 1 },
+          { transform: 'translate(' + (dx * 1.25) + 'px, ' + (dy + fall) + 'px) scale(' + (kind === 'spark' ? 0 : 0.85) + ') rotate(' + (spread * 280) + 'deg)', opacity: 0 }
+        ];
+        duration = kind === 'spark' ? 750 : 1000;
+      }
+      const anim = bit.animate(frames, { duration, delay: i * 28, easing: 'cubic-bezier(0.2, 0, 0, 1)', fill: 'both' });
+      anim.onfinish = () => bit.remove();
+    }
+  }
+
+  // Goyang dari dasar: skewX + scaleY dengan origin di garis meja, jadi sambungan potongan tidak bergeser.
+  function wobble(el, deg, ms) {
+    if (!el || !el.animate) return;
+    el.animate([
+      { transform: 'skewX(0deg) scaleY(1)' },
+      { offset: 0.18, transform: 'skewX(' + (-deg) + 'deg) scaleY(0.92)' },
+      { offset: 0.42, transform: 'skewX(' + (deg * 0.8) + 'deg) scaleY(1.06)' },
+      { offset: 0.68, transform: 'skewX(' + (-deg * 0.4) + 'deg) scaleY(0.98)' },
+      { transform: 'skewX(0deg) scaleY(1)' }
+    ], { duration: ms, easing: 'ease-out' });
+  }
+
+  function swing(el, deg, ms) {
+    if (!el || !el.animate) return;
+    el.animate([
+      { transform: 'rotate(0deg)' },
+      { offset: 0.2, transform: 'rotate(' + deg + 'deg)' },
+      { offset: 0.45, transform: 'rotate(' + (-deg * 0.85) + 'deg)' },
+      { offset: 0.68, transform: 'rotate(' + (deg * 0.5) + 'deg)' },
+      { offset: 0.86, transform: 'rotate(' + (-deg * 0.2) + 'deg)' },
+      { transform: 'rotate(0deg)' }
+    ], { duration: ms, easing: 'ease-out' });
+  }
+  // Kamus antarmuka dua bahasa. Teks produk dilokalkan oleh SoftscapeAPI.localizeProduct.
+  const STRINGS = {
+    id: {
+      docTitle: 'Softscape Deco · Katalog Dekorasi & Rumah Hangat',
+      brandSub: 'Katalog Rumah & Dekorasi Lembah Angin',
+      portfolio: 'Portofolio', portfolioTitle: 'Kembali ke Portofolio Renaldi',
+      motionOff: 'Kurangi animasi', motionOn: 'Aktifkan animasi penuh',
+      toastMotionOn: 'Animasi penuh diaktifkan', toastMotionOff: 'Animasi dikurangi',
+      toLight: 'Ganti ke mode terang', toDark: 'Ganti ke mode malam',
+      langGroup: 'Pilih bahasa', heroLabel: 'Pengantar Softscape Deco',
+      kicker: 'Dari Lembah Angin ke ruang Anda',
+      title: 'Katalog Dekorasi & Dapur Hangat',
+      desc: 'Temukan hiasan ruang, perabotan kayu, perlengkapan seduh, dan aroma rumah dalam satu halaman. Harga tampil dalam Rupiah dan pesanan langsung masuk ke draf WhatsApp.',
+      metaCount: (n) => n + ' koleksi siap dipesan', metaLoading: 'Menyiapkan katalog...', metaError: 'Katalog belum termuat',
+      metaWa: 'Pesan langsung tanpa antre tanya foto',
+      searchPh: 'Cari lampu, vas, kursi, atau aroma...', searchLabel: 'Cari produk di Softscape Deco', clearSearch: 'Hapus kata pencarian',
+      sortLabel: 'Urutkan produk',
+      sorts: { popular: 'Urutkan: Terpopuler', 'price-asc': 'Harga: Termurah', 'price-desc': 'Harga: Termahal', 'name-asc': 'Nama: A–Z' },
+      inStock: 'Stok tersedia', catGroup: 'Filter kategori produk',
+      summaryLoading: 'Memuat koleksi...', summaryError: 'Gagal memuat data', summaryRefresh: 'Memperbarui koleksi...',
+      summary: (a, b) => 'Menampilkan ' + a + ' dari ' + b + ' produk',
+      catalogLabel: 'Daftar produk', skeletonLabel: 'Memuat produk katalog',
+      simNotes: {
+        habis: 'Mode simulasi Stok Habis: dua produk pertama dikunci agar aturan tombol pesan nonaktif bisa diperiksa.',
+        empty: 'Mode simulasi Hasil Kosong: server katalog dibuat mengirim 0 produk.',
+        error: 'Mode simulasi gangguan: permintaan katalog sengaja digagalkan.'
+      },
+      locked: (names) => ' Produk terkunci: ' + names.join(' dan ') + '.',
+      backNormal: 'Kembali ke tampilan normal', normalView: 'Tampilan normal',
+      errorArt: 'Ilustrasi bebek memeriksa rak katalog', errorTitle: 'Katalog belum berhasil dimuat',
+      errorHint: ' Periksa koneksi internet Anda lalu coba muat ulang.', retry: 'Muat ulang katalog',
+      emptyArt: 'Ilustrasi bebek mencari produk dengan kaca pembesar',
+      emptyTitleMatch: 'Produk tidak ditemukan', emptyTitleNone: 'Katalog sedang kosong',
+      emptyNone: 'Server katalog belum mengirim produk apa pun saat ini. Muat ulang atau kembali ke tampilan normal.',
+      partQuery: (q) => 'kata kunci "' + q + '"', partCat: (c) => 'kategori ' + c, partStock: 'filter stok tersedia', partFallback: 'pilihan ini',
+      emptyMatch: (parts) => 'Tidak ada produk yang cocok dengan ' + parts + '. Coba kata lain atau reset filter.',
+      resetFilters: 'Reset semua filter',
+      outOfStock: 'Stok habis', low: (n) => 'Sisa ' + n, stockN: (n) => 'Stok ' + n, soldOut: 'Habis',
+      brandFallback: 'Softscape Kurasi', rating: (r) => r.toFixed(1).replace('.', ','),
+      ratingAria: (r) => 'Rating ' + r + ' dari 5',
+      orderWa: 'Pesan WA', orderAria: (t) => 'Pesan ' + t + ' via WhatsApp', detailAria: (t) => 'Lihat detail ' + t,
+      close: 'Tutup detail produk', photo: (n) => 'Lihat foto ' + n,
+      unitPrice: (p, usd) => 'Harga satuan ' + p + ' (konversi dari $' + usd + ')',
+      ratingLabel: 'Rating', ratingOf: (r) => r + ' / 5,0', availability: 'Ketersediaan', units: (n) => n + ' unit siap kirim',
+      brandLabel: 'Merek', skuLabel: 'Kode SKU', qty: 'Jumlah pesanan', dec: 'Kurangi jumlah', inc: 'Tambah jumlah',
+      ctaOut: 'Tanya jadwal restock via WhatsApp', cta: (q) => 'Pesan ' + q + 'x via WhatsApp',
+      copyLink: 'Salin tautan produk', copied: 'Tautan produk disalin', copyFail: 'Salin tautan dari bilah alamat',
+      footer: '© Softscape Deco. Studi kasus katalog oleh Renaldi Bagas Raditya', footerBack: 'Kembali ke Portofolio', toTop: 'Ke atas',
+      photoMissing: 'Foto produk belum tersedia',
+      duck: {
+        basket: 'Keranjangnya goyang!', vases: 'Pakisnya segar sekali!', lamp: 'Lampunya hangat!',
+        lampOn: 'Lenteranya terang benderang!', lampOff: 'Kembali temaram.',
+        teapot: 'Tehnya masih mengepul!', vines: 'Wush, sulurnya berayun!', duck: 'Kwek! Halo!'
+      }
+    },
+    en: {
+      docTitle: 'Softscape Deco · Warm Home & Decor Catalogue',
+      brandSub: 'Lembah Angin Home & Decor Catalogue',
+      portfolio: 'Portfolio', portfolioTitle: "Back to Renaldi's portfolio",
+      motionOff: 'Reduce motion', motionOn: 'Turn on full motion',
+      toastMotionOn: 'Full motion on', toastMotionOff: 'Motion reduced',
+      toLight: 'Switch to light mode', toDark: 'Switch to night mode',
+      langGroup: 'Choose language', heroLabel: 'Softscape Deco introduction',
+      kicker: 'From Lembah Angin to your home',
+      title: 'Warm Decor & Kitchen Catalogue',
+      desc: 'Find room accents, wooden furniture, brewing gear, and home fragrances on one page. Prices are shown in Rupiah, and every order opens a ready-to-send WhatsApp draft.',
+      metaCount: (n) => n + ' pieces ready to order', metaLoading: 'Preparing the catalogue...', metaError: "Catalogue hasn't loaded yet",
+      metaWa: 'Order directly, no waiting for photos',
+      searchPh: 'Search lamps, vases, chairs, or scents...', searchLabel: 'Search Softscape Deco products', clearSearch: 'Clear search',
+      sortLabel: 'Sort products',
+      sorts: { popular: 'Sort: Most popular', 'price-asc': 'Price: Low to high', 'price-desc': 'Price: High to low', 'name-asc': 'Name: A–Z' },
+      inStock: 'In stock', catGroup: 'Filter by category',
+      summaryLoading: 'Loading the collection...', summaryError: "Couldn't load data", summaryRefresh: 'Updating the collection...',
+      summary: (a, b) => 'Showing ' + a + ' of ' + b + ' products',
+      catalogLabel: 'Product list', skeletonLabel: 'Loading catalogue products',
+      simNotes: {
+        habis: 'Out-of-stock simulation: the first two products are locked so you can check that their order buttons turn off.',
+        empty: 'Empty-result simulation: the catalogue server is set to send 0 products.',
+        error: 'Outage simulation: catalogue requests are failing on purpose.'
+      },
+      locked: (names) => ' Locked products: ' + names.join(' and ') + '.',
+      backNormal: 'Back to normal view', normalView: 'Normal view',
+      errorArt: 'Illustration of a duck checking the catalogue shelf', errorTitle: "The catalogue didn't load",
+      errorHint: ' Check your internet connection, then try again.', retry: 'Reload catalogue',
+      emptyArt: 'Illustration of a duck searching with a magnifying glass',
+      emptyTitleMatch: 'No products found', emptyTitleNone: 'The catalogue is empty',
+      emptyNone: "The catalogue server hasn't sent any products yet. Reload or go back to the normal view.",
+      partQuery: (q) => 'the keyword "' + q + '"', partCat: (c) => 'the ' + c + ' category', partStock: 'the in-stock filter', partFallback: 'this selection',
+      emptyMatch: (parts) => 'Nothing matches ' + parts + '. Try another word or reset the filters.',
+      resetFilters: 'Reset all filters',
+      outOfStock: 'Out of stock', low: (n) => 'Only ' + n + ' left', stockN: (n) => 'Stock ' + n, soldOut: 'Sold out',
+      brandFallback: 'Softscape Curated', rating: (r) => r.toFixed(1),
+      ratingAria: (r) => 'Rated ' + r + ' out of 5',
+      orderWa: 'Order WA', orderAria: (t) => 'Order ' + t + ' on WhatsApp', detailAria: (t) => 'View details for ' + t,
+      close: 'Close product details', photo: (n) => 'View photo ' + n,
+      unitPrice: (p, usd) => 'Unit price ' + p + ' (converted from $' + usd + ')',
+      ratingLabel: 'Rating', ratingOf: (r) => r + ' / 5.0', availability: 'Availability', units: (n) => n + ' units ready to ship',
+      brandLabel: 'Brand', skuLabel: 'SKU', qty: 'Quantity', dec: 'Decrease quantity', inc: 'Increase quantity',
+      ctaOut: 'Ask about restock on WhatsApp', cta: (q) => 'Order ' + q + 'x on WhatsApp',
+      copyLink: 'Copy product link', copied: 'Product link copied', copyFail: 'Copy the link from the address bar',
+      footer: '© Softscape Deco. Catalogue case study by Renaldi Bagas Raditya', footerBack: 'Back to Portfolio', toTop: 'Back to top',
+      photoMissing: 'Product photo unavailable',
+      duck: {
+        basket: "The basket's wobbling!", vases: 'Such a fresh fern!', lamp: 'What a cosy lamp!',
+        lampOn: 'Lantern mode: so bright!', lampOff: 'Back to a soft glow.',
+        teapot: 'The tea is still steaming!', vines: 'Whoosh, the ivy swings!', duck: 'Quack! Hello!'
+      }
+    }
+  };
+  const SIM_NOTES = STRINGS.id.simNotes;
+
+  // URL adalah input pengguna: validasi setiap nilai sebelum dipakai sebagai state.
+  function normalizeUrlState(raw) {
+    const s = raw || {};
+    const category = s.category != null ? s.category : s.kategori;
+    const sortBy = s.sortBy != null ? s.sortBy : s.urut;
+    const stock = s.inStockOnly != null ? s.inStockOnly : s.stok;
+    const pid = s.productId != null ? s.productId : s.produk;
+    const sim = String(s.simulasi || '');
+    return {
+      query: String((s.query != null ? s.query : s.q) || ''),
+      category: CATEGORY_MAP[category] ? category : 'all',
+      sortBy: SORTS.includes(sortBy) ? sortBy : 'popular',
+      inStockOnly: stock === true || stock === '1' || stock === 'true',
+      productId: Number(pid) || null,
+      simulasi: SIM_NOTES[sim] ? sim : '',
+      lang: s.lang === 'en' || s.lang === 'id' ? s.lang : ''
+    };
+  }
+
+  // Logo Softscape Deco: vas tanah liat, pakis, dan lengkung emas (tanpa bebek).
+  function BrandMark() {
+    return h('svg', { className: 'brand-mark', viewBox: '0 0 64 64', 'aria-hidden': 'true' },
+      h('rect', { width: 64, height: 64, rx: 17, fill: '#21503f' }),
+      h('path', { d: 'M15 53V30a17 17 0 0 1 34 0v23', fill: 'none', stroke: '#e7b04f', strokeWidth: 3.2, strokeLinecap: 'round' }),
+      h('path', { d: 'M10 53.5h44', stroke: '#e7b04f', strokeWidth: 3.2, strokeLinecap: 'round' }),
+      h('path', { d: 'M32 34c-.2-8 3.6-14.6 11.4-19.4', fill: 'none', stroke: '#b9dc9c', strokeWidth: 1.9, strokeLinecap: 'round' }),
+      h('g', { fill: '#b9dc9c' },
+        [[28.4, 28.6, 4.4, 1.75, -32], [36.9, 29.4, 4.2, 1.7, 22], [30.8, 23.4, 3.9, 1.6, -44], [38.9, 24.6, 3.7, 1.55, 10],
+          [34.6, 18.8, 3.3, 1.45, -56], [41.6, 20.4, 3.1, 1.4, -4], [44.4, 14.6, 2.6, 1.3, -38]].map(([cx, cy, rx, ry, r], i) =>
+          h('ellipse', { key: i, cx, cy, rx, ry, transform: 'rotate(' + r + ' ' + cx + ' ' + cy + ')' })
+        )
+      ),
+      h('path', { d: 'M27.4 33.6h9.2c-.3 1.8-1.2 3-2.1 3.9 4.6 2.3 7.4 6.2 7.4 10.4 0 3.1-1.5 5.1-3.3 5.6H25.4c-1.8-.5-3.3-2.5-3.3-5.6 0-4.2 2.8-8.1 7.4-10.4-.9-.9-1.8-2.1-2.1-3.9Z', fill: '#d47a4a' }),
+      h('path', { d: 'M26.4 33.6h11.2', stroke: '#f2a974', strokeWidth: 2.4, strokeLinecap: 'round' }),
+      h('path', { d: 'M25.2 46.2c3.9 1.7 9.7 1.7 13.6 0', fill: 'none', stroke: '#f6c49b', strokeWidth: 1.6, strokeLinecap: 'round' })
+    );
+  }
+
+  // Ikon SVG seragam (stroke 1.85px, currentColor)
+  function Icon({ name, className }) {
+    const cls = className ? 'icon ' + className : 'icon';
+    const paths = {
+      back: [h('path', { key: 1, d: 'M19 12H5' }), h('path', { key: 2, d: 'm12 19-7-7 7-7' })],
+      search: [h('circle', { key: 1, cx: 11, cy: 11, r: 7 }), h('path', { key: 2, d: 'm20 20-3.5-3.5' })],
+      close: [h('path', { key: 1, d: 'M18 6 6 18' }), h('path', { key: 2, d: 'm6 6 12 12' })],
+      sun: [
+        h('circle', { key: 1, cx: 12, cy: 12, r: 4 }),
+        h('path', { key: 2, d: 'M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41' })
+      ],
+      moon: [h('path', { key: 1, d: 'M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z' })],
+      wind: [
+        h('path', { key: 1, d: 'M12.8 19.6A2 2 0 1 0 14 16H2' }),
+        h('path', { key: 2, d: 'M17.5 8a2.5 2.5 0 1 1 2 4H2' }),
+        h('path', { key: 3, d: 'M9.8 4.4A2 2 0 1 1 11 8H2' })
+      ],
+      wa: [
+        h('path', { key: 1, d: 'M4 17a9.5 9.5 0 1 1 3.8 3.8L3 22Z' }),
+        h('path', { key: 2, d: 'M9 8.8c-.4.7.2 2.4 1.8 4 1.6 1.6 3.3 2.2 4 1.8l.9-.9c.3-.3.8-.3 1.1 0l1.1 1.1c.3.3.3.9 0 1.2-.8.9-2.2 1.2-3.7.7-2.2-.7-4.7-3.2-5.4-5.4-.5-1.5-.2-2.9.7-3.7.3-.3.9-.3 1.2 0l1.1 1.1c.3.3.3.8 0 1.1Z' })
+      ],
+      star: [h('path', { key: 1, d: 'm12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21 7 14.2 2 9.3l6.9-1Z' })],
+      eye: [
+        h('path', { key: 1, d: 'M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z' }),
+        h('circle', { key: 2, cx: 12, cy: 12, r: 3 })
+      ],
+      refresh: [
+        h('path', { key: 1, d: 'M3 12a9 9 0 1 0 3-6.7L3 8' }),
+        h('path', { key: 2, d: 'M3 3v5h5' })
+      ],
+      info: [
+        h('circle', { key: 1, cx: 12, cy: 12, r: 9 }),
+        h('path', { key: 2, d: 'M12 11v5M12 8h.01' })
+      ],
+      leaf: [
+        h('path', { key: 1, d: 'M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10Z' }),
+        h('path', { key: 2, d: 'M2 21c0-3 1.9-5.4 5.1-6C9.5 14.5 12 13 13 12' })
+      ]
+    };
+    return h('svg', { className: cls, viewBox: '0 0 24 24', 'aria-hidden': 'true' }, paths[name] || null);
+  }
+
+  // Pengganti foto bila thumbnail CDN gagal: sulur daun dengan warna token tema.
+  function BotanicalFallback({ label }) {
+    return h('div', { className: 'img-fallback', role: 'img', 'aria-label': label || 'Foto produk belum tersedia' },
+      h('svg', { viewBox: '0 0 120 90', 'aria-hidden': 'true' },
+        h('path', { d: 'M60 80C60 58 58 40 66 18', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round' }),
+        h('path', { d: 'M61 58C47 56 38 46 37 34c13 1 23 9 24 24Z', fill: 'currentColor', opacity: 0.55 }),
+        h('path', { d: 'M62 44c11-4 20-14 21-25-12 2-20 11-21 25Z', fill: 'currentColor', opacity: 0.75 }),
+        h('path', { d: 'M60 70c-9-1-16-6-18-14 9 0 16 5 18 14Z', fill: 'currentColor', opacity: 0.4 }),
+        h('path', { d: 'M44 82h32', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', opacity: 0.5 })
+      )
+    );
+  }
+
+  // Gambar dengan fade-in saat termuat dan fallback botani bila src kosong/rusak.
+  function SafeImg({ src, alt, className, loading }) {
+    const [state, setState] = useState(src ? 'loading' : 'failed');
+    const ref = useRef(null);
+    useLayoutEffect(() => {
+      const img = ref.current;
+      if (img && img.complete) setState(img.naturalWidth > 0 ? 'loaded' : 'failed');
+    }, []);
+    if (state === 'failed') return h(BotanicalFallback, { label: alt });
+    return h('img', {
+      ref,
+      src,
+      alt: alt || '',
+      loading,
+      decoding: 'async',
+      className: 'img-fade' + (state === 'loaded' ? ' is-loaded' : '') + (className ? ' ' + className : ''),
+      onLoad: () => setState('loaded'),
+      onError: () => setState('failed')
+    });
+  }
+
+  function SkeletonGrid({ label }) {
+    return h('div', { className: 'product-grid', 'aria-busy': 'true', 'aria-label': label },
+      Array.from({ length: 6 }, (_, i) =>
+        h('div', { key: i, className: 'skeleton-card' },
+          h('div', { className: 'skel skel-img' }),
+          h('div', { className: 'skel skel-line' }),
+          h('div', { className: 'skel skel-title' }),
+          h('div', { className: 'skel skel-price' }),
+          h('div', { className: 'skel skel-btn' })
+        )
+      )
+    );
+  }
+
+  const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+  function ProductModal({ product: cardProduct, onClose, onCopyLink, returnFocus, lang, t }) {
+    const [activeImg, setActiveImg] = useState(0);
+    const [qty, setQty] = useState(1);
+    const closeBtnRef = useRef(null);
+    const panelRef = useRef(null);
+    const onCloseRef = useRef(onClose);
+    onCloseRef.current = onClose;
+
+    // Data kartu tampil seketika; detail live /products/<id> menyusul (stok kartu tetap dipakai untuk demo stok habis).
+    const [detail, setDetail] = useState(null);
+    useEffect(() => {
+      const controller = new AbortController();
+      Promise.resolve()
+        .then(() => fetchProductById(cardProduct.id, { lang, signal: controller.signal }))
+        .then(d => { if (!controller.signal.aborted && d) setDetail(d); })
+        .catch(() => {});
+      return () => controller.abort();
+    }, [cardProduct.id]);
+    const product = useMemo(
+      () => localize(Object.assign({}, detail || {}, cardProduct, { stock: cardProduct.stock }), lang),
+      [detail, cardProduct, lang]
+    );
+
+    const gallery = useMemo(() => {
+      const imgs = Array.isArray(product.images) && product.images.length ? product.images : [product.thumbnail];
+      return imgs.filter(src => typeof src === 'string' && src.trim());
+    }, [product]);
+
+    // Sekali per buka: kunci gulir, fokus ke tombol tutup, jebak Tab, kembalikan fokus saat ditutup.
+    useEffect(() => {
+      const prevOverflow = document.body.style.overflow;
+      const trigger = returnFocus && returnFocus.current;
+      document.body.style.overflow = 'hidden';
+      if (closeBtnRef.current) closeBtnRef.current.focus();
+      function onKey(e) {
+        if (e.key === 'Escape') { e.preventDefault(); onCloseRef.current(); return; }
+        if (e.key !== 'Tab' || !panelRef.current) return;
+        const items = Array.from(panelRef.current.querySelectorAll(FOCUSABLE)).filter(el => el.getClientRects().length);
+        if (!items.length) return;
+        const first = items[0];
+        const last = items[items.length - 1];
+        const inside = panelRef.current.contains(document.activeElement);
+        if (e.shiftKey && (!inside || document.activeElement === first)) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && (!inside || document.activeElement === last)) { e.preventDefault(); first.focus(); }
+      }
+      document.addEventListener('keydown', onKey);
+      return () => {
+        document.body.style.overflow = prevOverflow;
+        document.removeEventListener('keydown', onKey);
+        if (trigger && document.contains(trigger)) trigger.focus();
+      };
+    }, []);
+
+    const outOfStock = product.stock <= 0;
+    const maxQty = Math.max(1, Math.min(product.stock || 1, 20));
+
+    return h('div', {
+      className: 'modal-backdrop',
+      onClick: (e) => { if (e.target === e.currentTarget) onClose(); }
+    },
+      h('div', {
+        ref: panelRef,
+        className: 'modal-panel',
+        role: 'dialog',
+        'aria-modal': 'true',
+        'aria-labelledby': 'modal-product-title'
+      },
+        h('span', { className: 'sheet-handle', 'aria-hidden': 'true' }),
+        h('button', {
+          ref: closeBtnRef,
+          type: 'button',
+          className: 'modal-close',
+          onClick: onClose,
+          'aria-label': t.close
+        }, h(Icon, { name: 'close' })),
+
+        h('div', { className: 'modal-gallery' },
+          h('div', { className: 'modal-main-img' },
+            h(SafeImg, { key: gallery[activeImg] || 'none', src: gallery[activeImg], alt: product.title })
+          ),
+          gallery.length > 1 && h('div', { className: 'modal-thumbs' },
+            gallery.map((src, idx) =>
+              h('button', {
+                key: src + idx,
+                type: 'button',
+                className: 'thumb-btn' + (idx === activeImg ? ' active' : ''),
+                onClick: () => setActiveImg(idx),
+                'aria-label': t.photo(idx + 1),
+                'aria-pressed': String(idx === activeImg)
+              }, h(SafeImg, { src, alt: '' }))
+            )
+          )
+        ),
+
+        h('div', { className: 'modal-info' },
+          h('span', { className: 'modal-cat' }, categoryLabel(product.category, lang)),
+          h('h2', { id: 'modal-product-title' }, product.title),
+          h('div', { className: 'modal-price tabular' }, toIdr(product.price * qty)),
+          h('p', { className: 'modal-usd-note tabular' },
+            t.unitPrice(toIdr(product.price), Number(product.price).toFixed(2))
+          ),
+          h('p', { className: 'modal-desc' }, product.description),
+
+          h('div', { className: 'modal-specs' },
+            h('div', null,
+              h('span', null, t.ratingLabel),
+              h('strong', { className: 'tabular' }, t.ratingOf(t.rating(Number(product.rating))))
+            ),
+            h('div', null,
+              h('span', null, t.availability),
+              h('strong', { className: 'tabular' + (outOfStock ? ' is-out' : '') }, outOfStock ? t.outOfStock : t.units(product.stock))
+            ),
+            h('div', null,
+              h('span', null, t.brandLabel),
+              h('strong', null, product.brand || t.brandFallback)
+            ),
+            h('div', null,
+              h('span', null, t.skuLabel),
+              h('strong', { className: 'tabular' }, product.sku || 'SD-' + product.id)
+            )
+          ),
+
+          !outOfStock && h('div', { className: 'qty-row' },
+            h('span', { className: 'qty-label', id: 'qty-label' }, t.qty),
+            h('div', { className: 'qty-stepper', role: 'group', 'aria-labelledby': 'qty-label' },
+              h('button', {
+                type: 'button',
+                onClick: () => setQty(q => Math.max(1, q - 1)),
+                disabled: qty <= 1,
+                'aria-label': t.dec
+              }, '−'),
+              h('span', { className: 'tabular', 'aria-live': 'polite' }, qty),
+              h('button', {
+                type: 'button',
+                onClick: () => setQty(q => Math.min(maxQty, q + 1)),
+                disabled: qty >= maxQty,
+                'aria-label': t.inc
+              }, '+')
+            )
+          ),
+
+          h('div', { className: 'modal-cta-group' },
+            h('a', {
+              className: 'btn btn-primary',
+              href: buildWhatsAppUrl(product, qty, lang),
+              target: '_blank',
+              rel: 'noopener noreferrer'
+            },
+              h(Icon, { name: 'wa' }),
+              outOfStock ? t.ctaOut : t.cta(qty)
+            ),
+            h('button', {
+              type: 'button',
+              className: 'btn btn-ghost',
+              onClick: () => onCopyLink(product)
+            }, t.copyLink)
+          )
+        )
+      )
+    );
+  }
+
+  function App() {
+    const initial = useMemo(() => normalizeUrlState(readUrlState(window.location.search)), []);
+    const [lang, setLang] = useState(() => {
+      // Hanya ?lang= yang eksplisit di URL mengalahkan pilihan tersimpan.
+      const urlLang = new URLSearchParams(window.location.search).get('lang');
+      if (urlLang === 'en' || urlLang === 'id') return urlLang;
+      try { return localStorage.getItem('lembah-lang') === 'en' ? 'en' : 'id'; } catch (e) { return 'id'; }
+    });
+    const t = STRINGS[lang];
+    const langRef = useRef(lang);
+    langRef.current = lang;
+    const [debouncedQuery, setDebouncedQuery] = useState(initial.query);
+    const [refreshing, setRefreshing] = useState(false);
+    const [allCounts, setAllCounts] = useState(null);
+    const loadedOnce = useRef(false);
+    const [products, setProducts] = useState([]);
+    const [status, setStatus] = useState('loading'); // loading | ready | error
+    const [errorMsg, setErrorMsg] = useState('');
+    const [warnings, setWarnings] = useState([]);
+    const [query, setQuery] = useState(initial.query);
+    const [category, setCategory] = useState(initial.category);
+    const [sortBy, setSortBy] = useState(initial.sortBy);
+    const [inStockOnly, setInStockOnly] = useState(initial.inStockOnly);
+    const [simulasi, setSimulasi] = useState(initial.simulasi);
+    const [reloadTick, setReloadTick] = useState(0);
+    const [selectedProduct, setSelectedProduct] = useState(null);
+    const [entering, setEntering] = useState(false);
+    const [toast, setToast] = useState('');
+
+    const [dark, setDark] = useState(() => document.documentElement.classList.contains('dark'));
+    const [fullMotion, setFullMotion] = useState(() => document.documentElement.classList.contains('full-motion'));
+
+    const progressRef = useRef(null);
+    const heroRef = useRef(null);
+    const catalogRef = useRef(null);
+    const returnFocusRef = useRef(null);
+    const pendingProductId = useRef(initial.productId);
+
+    // Kata kunci ditunda agar ketikan tetap responsif saat daftar disaring ulang.
+    const deferredQuery = useDeferredValue(query);
+
+    // ===== Panggung hero interaktif: bebek melompat ke dekorasi dan memicu reaksi =====
+    const [lampBright, setLampBright] = useState(false);
+    const [bubble, setBubble] = useState(null);
+    const fullMotionRef = useRef(fullMotion);
+    fullMotionRef.current = fullMotion;
+    const lampBrightRef = useRef(false);
+    const duckRef = useRef(null);
+    const duckFlipRef = useRef(null);
+    const duckHopRef = useRef(null);
+    const fxRef = useRef(null);
+    const vinesImgRef = useRef(null);
+    const vinesFxRef = useRef(null);
+    const steamRefs = useRef([]);
+    const propEls = useRef({});
+    const hoverTimer = useRef(0);
+    const duckState = useRef({ x: STOPS.basket.x, busy: false, queued: null, lastUser: 0, lastReact: { target: '', at: 0 } });
+
+    const react = useCallback((target, mode) => {
+      const motion = fullMotionRef.current;
+      const st = duckState.current;
+      st.lastReact = { target, at: Date.now() };
+      const lines = STRINGS[langRef.current].duck;
+      let say = lines[target];
+      if (target === 'lamp' && mode === 'click') {
+        const next = !lampBrightRef.current;
+        lampBrightRef.current = next;
+        setLampBright(next);
+        say = next ? lines.lampOn : lines.lampOff;
+      }
+      setBubble({ text: say, key: Date.now() });
+      if (!motion) return;
+      const el = propEls.current;
+      const fx = fxRef.current;
+      const hop = duckHopRef.current;
+      const jump = (lift, ms) => hop && hop.animate([
+        { transform: 'translateY(0) scale(1.12, 0.86)' },
+        { offset: 0.3, transform: 'translateY(' + (-lift * 0.85) + '%) scale(0.9, 1.12)' },
+        { offset: 0.55, transform: 'translateY(' + (-lift) + '%) scale(1, 1) rotate(-8deg)' },
+        { offset: 0.86, transform: 'translateY(0) scale(1.14, 0.84)' },
+        { transform: 'translateY(0) scale(1, 1)' }
+      ], { duration: ms, easing: 'ease-out' });
+      if (target === 'basket') {
+        wobble(el.basket, 9, 760);
+        burst(fx, 22.3, 44, 'leaf', 8);
+      } else if (target === 'vases') {
+        wobble(el.vases, 5, 560);
+        swing(el.fern, 14, 1000);
+        burst(fx, 46.5, 40, 'drop', 7);
+        burst(fx, 44, 34, 'spark', 4);
+      } else if (target === 'lamp') {
+        wobble(el.lamp, 3, 480);
+        burst(fx, 58, 24, 'spark', 12);
+      } else if (target === 'teapot') {
+        wobble(el.teapot, 7, 680);
+        steamRefs.current.forEach(s => s && s.animate([
+          { transform: 'scale(1)', opacity: 0.55 },
+          { offset: 0.3, transform: 'translateY(-14%) scale(1.5)', opacity: 1 },
+          { transform: 'scale(1)', opacity: 0.55 }
+        ], { duration: 1500, easing: 'ease-out' }));
+        burst(fx, 62.5, 50, 'puff', 6);
+        burst(fx, 85, 66, 'puff', 4);
+      } else if (target === 'vines') {
+        swing(vinesImgRef.current, 8, 1600);
+        jump(48, 720);
+        burst(vinesFxRef.current, 50, 72, 'leafdrop', 7);
+      } else if (target === 'duck') {
+        jump(60, 760);
+        burst(fx, st.x / TABLE_W * 100, 36, 'spark', 7);
+      }
+    }, []);
+
+    // mode: 'click' | 'hover' | 'auto'. Hanya klik yang menyalakan/mematikan lampu.
+    const visit = useCallback(function visitProp(target, mode) {
+      const st = duckState.current;
+      if (mode !== 'auto') st.lastUser = Date.now();
+      if (mode === 'hover' && st.lastReact.target === target && Date.now() - st.lastReact.at < 1500) return;
+      if (st.busy) { st.queued = { target, mode }; return; }
+      const runner = duckRef.current;
+      const flip = duckFlipRef.current;
+      if (!runner || !flip) return;
+      const stop = STOPS[target];
+      const motion = fullMotionRef.current;
+      const go = target !== 'duck' && Math.abs(stop.x - st.x) > 4;
+      const hops = go ? Math.max(1, Math.round(Math.abs(stop.x - st.x) / 150)) : 0;
+      const travel = motion ? hops * HOP_MS : 0;
+      if (go) {
+        setBubble(null);
+        flip.classList.toggle('is-left', stop.x < st.x);
+        runner.style.setProperty('--travel', travel + 'ms');
+        runner.style.left = pctX(stop.x);
+        st.x = stop.x;
+        if (motion && duckHopRef.current) duckHopRef.current.animate(HOP_FRAMES, { duration: HOP_MS, iterations: hops });
+      }
+      st.busy = true;
+      setTimeout(() => {
+        if (stop.face) flip.classList.toggle('is-left', stop.face < 0);
+        react(target, mode);
+        st.busy = false;
+        if (st.queued) {
+          const q = st.queued;
+          st.queued = null;
+          visitProp(q.target, q.mode);
+        }
+      }, travel);
+    }, [react]);
+
+    function propHandlers(target) {
+      const click = {
+        onClick: (e) => {
+          e.stopPropagation();
+          clearTimeout(hoverTimer.current);
+          visit(target, 'click');
+        }
+      };
+      // Bebek sendiri hanya bereaksi saat diklik, agar tidak memicu diri saat lewat di bawah kursor.
+      if (target === 'duck') return click;
+      return Object.assign(click, {
+        onPointerEnter: (e) => {
+          if (e.pointerType !== 'mouse') return;
+          clearTimeout(hoverTimer.current);
+          hoverTimer.current = setTimeout(() => visit(target, 'hover'), 280);
+        },
+        onPointerLeave: () => clearTimeout(hoverTimer.current)
+      });
+    }
+
+    useEffect(() => {
+      if (!bubble) return;
+      const t = setTimeout(() => setBubble(null), 2200);
+      return () => clearTimeout(t);
+    }, [bubble]);
+
+    // Rutinitas mandiri: hanya saat animasi penuh, hero terlihat, dan pengguna tidak sedang bermain.
+    useEffect(() => {
+      if (!fullMotion || !heroRef.current) return;
+      let step = 0;
+      let visible = true;
+      const io = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; }, { threshold: 0.3 });
+      io.observe(heroRef.current);
+      const timer = setInterval(() => {
+        if (!visible || document.hidden || Date.now() - duckState.current.lastUser < 8000) return;
+        visit(ROUTINE[step++ % ROUTINE.length], 'auto');
+      }, 5200);
+      return () => { clearInterval(timer); io.disconnect(); };
+    }, [fullMotion, visit]);
+
+    function handleHeroMove(e) {
+      if (!fullMotion || !heroRef.current) return;
+      const rect = heroRef.current.getBoundingClientRect();
+      const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+      const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+      heroRef.current.style.setProperty('--px', (nx * -12).toFixed(1) + 'px');
+      heroRef.current.style.setProperty('--py', (ny * -8).toFixed(1) + 'px');
+    }
+
+    function handleHeroLeave() {
+      if (!heroRef.current) return;
+      heroRef.current.style.setProperty('--px', '0px');
+      heroRef.current.style.setProperty('--py', '0px');
+    }
+
+    const showToast = useCallback((text) => setToast(text), []);
+
+    useEffect(() => {
+      if (!toast) return;
+      const t = setTimeout(() => setToast(''), 2400);
+      return () => clearTimeout(t);
+    }, [toast]);
+
+    // Scroll progress bar
+    useEffect(() => {
+      function onScroll() {
+        if (!progressRef.current) return;
+        const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const ratio = Math.min(1, Math.max(0, window.scrollY / max));
+        progressRef.current.style.transform = 'scaleX(' + ratio + ')';
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+      return () => window.removeEventListener('scroll', onScroll);
+    }, []);
+
+    // Kata kunci dikirim ke server setelah jeda ketik 260ms.
+    useEffect(() => {
+      const timer = setTimeout(() => setDebouncedQuery(query), 260);
+      return () => clearTimeout(timer);
+    }, [query]);
+
+    // Setiap muat ulang dan interaksi memicu permintaan live ke DummyJSON; permintaan lama dibatalkan.
+    useEffect(() => {
+      const controller = new AbortController();
+      if (loadedOnce.current) setRefreshing(true);
+      else setStatus('loading');
+      setErrorMsg('');
+      Promise.resolve()
+        .then(() => fetchCatalog({
+          category,
+          query: debouncedQuery,
+          sortBy,
+          inStockOnly,
+          lang,
+          signal: controller.signal,
+          search: simulasi ? '?simulasi=' + simulasi : ''
+        }))
+        .then(res => {
+          if (controller.signal.aborted) return;
+          const list = Array.isArray(res && res.products) ? res.products : [];
+          setProducts(list);
+          setWarnings(Array.isArray(res && res.warnings) ? res.warnings : []);
+          // Hitungan pill kategori diambil dari muatan penuh tanpa filter.
+          if (category === 'all' && !debouncedQuery.trim() && !inStockOnly) {
+            const counts = { all: list.length };
+            for (const p of list) counts[p.category] = (counts[p.category] || 0) + 1;
+            setAllCounts(counts);
+          }
+          loadedOnce.current = true;
+          setRefreshing(false);
+          setStatus('ready');
+        })
+        .catch(err => {
+          if (controller.signal.aborted) return;
+          setErrorMsg(err && err.message ? err.message : '');
+          setRefreshing(false);
+          setStatus('error');
+        });
+      return () => controller.abort();
+    }, [category, debouncedQuery, sortBy, inStockOnly, lang, simulasi, reloadTick]);
+
+    // Animasi masuk kartu hanya saat data baru tiba, bukan saat menyaring.
+    useEffect(() => {
+      if (status !== 'ready') return;
+      setEntering(true);
+      const t = setTimeout(() => setEntering(false), 900);
+      return () => clearTimeout(t);
+    }, [status]);
+
+    // Buka produk dari tautan ?produk=ID sekali setelah data siap
+    useEffect(() => {
+      if (status !== 'ready' || !pendingProductId.current) return;
+      const match = products.find(p => p.id === pendingProductId.current);
+      pendingProductId.current = null;
+      if (match) setSelectedProduct(match);
+    }, [status, products]);
+
+    // Sinkronkan filter, pencarian, urutan, stok, modal, dan simulasi ke URL
+    useEffect(() => {
+      const t = setTimeout(() => {
+        writeUrlState({
+          query,
+          category,
+          sortBy,
+          inStockOnly,
+          productId: selectedProduct ? selectedProduct.id : null,
+          simulasi,
+          lang
+        });
+      }, 200);
+      return () => clearTimeout(t);
+    }, [query, category, sortBy, inStockOnly, selectedProduct, simulasi, lang]);
+
+    // Hitung jumlah item per kategori
+    const categoryCounts = allCounts || {};
+    const totalCount = allCounts ? allCounts.all : products.length;
+
+    const filteredProducts = useMemo(
+      () => filterAndSortProducts(products, { query: deferredQuery, category, sortBy, inStockOnly, lang }).map(p => localize(p, lang)),
+      [products, deferredQuery, category, sortBy, inStockOnly, lang]
+    );
+
+    // Bahasa: simpan pilihan, perbarui atribut lang dan judul tab.
+    useEffect(() => {
+      document.documentElement.lang = lang;
+      document.title = STRINGS[lang].docTitle;
+      try { localStorage.setItem('lembah-lang', lang); } catch (e) {}
+    }, [lang]);
+
+    // Ganti tema tanpa transisi meleber (suppress transitions for 1 frame)
+    function toggleTheme() {
+      const root = document.documentElement;
+      root.classList.add('no-transitions');
+      const nextDark = root.classList.toggle('dark');
+      setDark(nextDark);
+      try { localStorage.setItem('lembah-theme', nextDark ? 'dark' : 'light'); } catch (e) {}
+      void root.offsetHeight;
+      requestAnimationFrame(() => root.classList.remove('no-transitions'));
+    }
+
+    function toggleMotion() {
+      const next = document.documentElement.classList.toggle('full-motion');
+      setFullMotion(next);
+      try { localStorage.setItem('lembah-motion-v2', next ? 'full' : 'reduced'); } catch (e) {}
+      showToast(next ? t.toastMotionOn : t.toastMotionOff);
+    }
+
+    function resetFilters() {
+      setQuery('');
+      setCategory('all');
+      setSortBy('popular');
+      setInStockOnly(false);
+    }
+
+    function openProduct(product, event) {
+      const card = event && event.currentTarget.closest('.product-card');
+      returnFocusRef.current = (card && card.querySelector('.btn-ghost')) || (event && event.currentTarget) || null;
+      setSelectedProduct(product);
+    }
+
+    const closeProduct = useCallback(() => setSelectedProduct(null), []);
+
+    function backToNormal() {
+      setSimulasi('');
+      setReloadTick(t => t + 1);
+    }
+
+    function handleCopyLink(product) {
+      const url = new URL(window.location.href);
+      url.searchParams.set('produk', String(product.id));
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url.toString())
+          .then(() => showToast(t.copied))
+          .catch(() => showToast(t.copyFail));
+      } else {
+        showToast(t.copyFail);
+      }
+    }
+
+    const lockedNames = simulasi === 'habis' ? products.filter(p => p.stock <= 0).map(p => localize(p, lang).title) : [];
+    const noticeText = simulasi
+      ? t.simNotes[simulasi] + (lockedNames.length ? t.locked(lockedNames) : '')
+      : warnings.join(' ');
+    const showNotice = Boolean(simulasi || warnings.length);
+    const hasFilters = Boolean(query.trim() || category !== 'all' || inStockOnly);
+
+    function emptyMessage() {
+      if (!products.length && !hasFilters) return t.emptyNone;
+      const parts = [];
+      if (query.trim()) parts.push(t.partQuery(query.trim()));
+      if (category !== 'all') parts.push(t.partCat(categoryLabel(category, lang)));
+      if (inStockOnly) parts.push(t.partStock);
+      return t.emptyMatch(parts.join(', ') || t.partFallback);
+    }
+
+    return h(React.Fragment, null,
+      h('div', { className: 'scroll-progress', 'aria-hidden': 'true' },
+        h('div', { ref: progressRef, className: 'scroll-progress-bar' })
+      ),
+
+      // Header
+      h('header', { className: 'site-header' },
+        h('div', { className: 'wrap header-inner' },
+          h('a', { className: 'brand', href: '#top', 'aria-label': 'Softscape Deco' },
+            h(BrandMark),
+            h('span', { className: 'brand-text' },
+              h('span', { className: 'brand-name' }, 'Softscape Deco'),
+              h('span', { className: 'brand-sub' }, t.brandSub)
+            )
+          ),
+
+          h('div', { className: 'header-actions' },
+            h('a', { className: 'nav-back', href: PORTFOLIO_SITE_URL, title: t.portfolioTitle },
+              h(Icon, { name: 'back' }),
+              h('span', null, t.portfolio)
+            ),
+            h('div', { className: 'lang-toggle', role: 'group', 'aria-label': t.langGroup },
+              ['id', 'en'].map(code =>
+                h('button', {
+                  key: code,
+                  type: 'button',
+                  lang: code,
+                  'aria-pressed': String(lang === code),
+                  onClick: () => setLang(code)
+                }, code.toUpperCase())
+              )
+            ),
+            h('button', {
+              type: 'button',
+              className: 'icon-btn motion-btn',
+              onClick: toggleMotion,
+              'aria-pressed': String(fullMotion),
+              'aria-label': fullMotion ? t.motionOff : t.motionOn,
+              title: fullMotion ? t.motionOff : t.motionOn
+            }, h(Icon, { name: 'wind' })),
+            h('button', {
+              type: 'button',
+              className: 'icon-btn',
+              onClick: toggleTheme,
+              'aria-pressed': String(dark),
+              'aria-label': dark ? t.toLight : t.toDark,
+              title: dark ? t.toLight : t.toDark
+            }, h(Icon, { name: dark ? 'sun' : 'moon' }))
+          )
+        )
+      ),
+
+      // Main
+      h('main', { id: 'top' },
+        // Hero Editorial Berlapis (5 Depth Planes)
+        h('div', { className: 'wrap' },
+          h('section', {
+            ref: heroRef,
+            className: 'hero',
+            'aria-label': t.heroLabel,
+            onMouseMove: handleHeroMove,
+            onMouseLeave: handleHeroLeave
+          },
+            h('div', { className: 'hero-scene', 'aria-hidden': 'true' },
+              h('div', { className: 'hero-layer-sky' }),
+              h('div', { className: 'hero-stars' }),
+              h('div', { className: 'hero-scrim' }),
+              h('div', { className: 'hero-layer-table-wrap' + (lampBright ? ' lamp-bright' : '') },
+                h('img', { className: 'hero-layer-table', src: './assets/hero-table-base.png', alt: '', draggable: false }),
+                PROP_LAYERS.map(p =>
+                  h('img', Object.assign({
+                    key: p.id,
+                    ref: (el) => { propEls.current[p.id] = el; },
+                    className: 'hero-prop hero-prop-' + p.id,
+                    src: './assets/hero-prop-' + p.id + '.png',
+                    alt: '',
+                    draggable: false,
+                    style: { left: pctX(p.x), top: pctY(p.y), width: pctX(p.w) }
+                  }, propHandlers(p.group)))
+                ),
+                h('div', { className: 'hero-lamp-glow' }),
+                h('div', { className: 'hero-lamp-beam' }),
+                [
+                  { x: 526, y: 158, w: 42 },
+                  { x: 712, y: 236, w: 34 }
+                ].map((s, idx) =>
+                  h('svg', {
+                    key: 'steam' + idx,
+                    ref: (el) => { steamRefs.current[idx] = el; },
+                    className: 'hero-steam',
+                    viewBox: '0 0 40 70',
+                    style: { left: pctX(s.x), top: pctY(s.y), width: pctX(s.w) }
+                  },
+                    h('path', { d: 'M12 66c-6-10 8-16 2-27S10 18 16 8', style: { '--sd': '0s' } }),
+                    h('path', { d: 'M24 66c-6-11 9-17 3-28s-3-19 3-30', style: { '--sd': '1.1s' } }),
+                    h('path', { d: 'M33 66c-4-9 6-13 2-21', style: { '--sd': '2.2s' } })
+                  )
+                ),
+                h('div', Object.assign({ ref: duckRef, className: 'duck-runner', style: { left: pctX(STOPS.basket.x) } }, propHandlers('duck')),
+                  bubble && h('span', { key: bubble.key, className: 'duck-bubble' + (duckState.current.x > (window.innerWidth <= 540 ? 300 : 560) ? ' is-left' : '') }, bubble.text),
+                  h('div', { ref: duckFlipRef, className: 'duck-flip' },
+                    h('div', { ref: duckHopRef, className: 'duck-hop' },
+                      h('img', { className: 'hero-layer-duck', src: './assets/layer-duck.png', alt: '', draggable: false })
+                    )
+                  )
+                ),
+                h('div', { ref: fxRef, className: 'hero-fx' })
+              ),
+              h('div', Object.assign({ className: 'hero-layer-vines-wrap' }, propHandlers('vines')),
+                h('img', { ref: vinesImgRef, className: 'hero-layer-vines', src: './assets/layer-vines.png', alt: '', draggable: false }),
+                h('div', { ref: vinesFxRef, className: 'hero-fx' })
+              ),
+              // Daun lembut & kunang-kunang senja
+              [
+                { lx: '30%', ly: '24%', ls: '18px', lt: '8.5s', ld: '-1s', fill: '#779269' },
+                { lx: '14%', ly: '48%', ls: '14px', lt: '11s', ld: '-4s', fill: '#99ae4c' },
+                { lx: '38%', ly: '64%', ls: '16px', lt: '9.5s', ld: '-2.5s', fill: '#d99024' }
+              ].map((lf, idx) =>
+                h('svg', {
+                  key: 'lf' + idx,
+                  className: 'hero-leaf',
+                  viewBox: '0 0 40 22',
+                  style: { '--lx': lf.lx, '--ly': lf.ly, '--ls': lf.ls, '--lt': lf.lt, '--ld': lf.ld }
+                },
+                  h('path', { d: 'M1 21Q4-6 39 2 25 26 1 21', fill: lf.fill }),
+                  h('path', { d: 'M0 21Q11 12 32 5', stroke: '#3c5633', strokeWidth: '1.2', fill: 'none' })
+                )
+              ),
+              [
+                { fx: '22%', fy: '34%', fd: '0s' },
+                { fx: '34%', fy: '52%', fd: '-1.4s' },
+                { fx: '12%', fy: '58%', fd: '-2.8s' },
+                { fx: '28%', fy: '20%', fd: '-0.9s' },
+                { fx: '40%', fy: '42%', fd: '-2.1s' }
+              ].map((ff, idx) =>
+                h('span', {
+                  key: 'ff' + idx,
+                  className: 'hero-firefly',
+                  style: { '--fx': ff.fx, '--fy': ff.fy, '--fd': ff.fd }
+                })
+              )
+            ),
+            h('div', { className: 'hero-content' },
+              h('p', { className: 'hero-kicker hero-stagger', style: { '--stagger': '0ms' } }, t.kicker),
+              h('h1', { className: 'hero-stagger', style: { '--stagger': '100ms' } }, t.title),
+              h('p', { className: 'hero-desc hero-stagger', style: { '--stagger': '200ms' } }, t.desc),
+              h('div', { className: 'hero-meta hero-stagger', style: { '--stagger': '300ms' } },
+                h('span', { className: 'hero-meta-item tabular' },
+                  h(Icon, { name: 'leaf' }),
+                  status === 'ready' || allCounts
+                    ? t.metaCount(totalCount)
+                    : status === 'error' ? t.metaError : t.metaLoading
+                ),
+                h('span', { className: 'hero-meta-item' },
+                  h(Icon, { name: 'wa' }),
+                  t.metaWa
+                )
+              )
+            )
+          )
+        ),
+
+        // Sticky Search & Filter Toolbar
+        h('div', { className: 'toolbar-wrap' },
+          h('div', { className: 'wrap toolbar' },
+            h('div', { className: 'toolbar-top' },
+              h('div', { className: 'search-box' },
+                h(Icon, { name: 'search', className: 'search-icon' }),
+                h('input', {
+                  type: 'search',
+                  className: 'search-input',
+                  value: query,
+                  onChange: (e) => setQuery(e.target.value),
+                  placeholder: t.searchPh,
+                  'aria-label': t.searchLabel,
+                  enterKeyHint: 'search'
+                }),
+                query && h('button', {
+                  type: 'button',
+                  className: 'search-clear',
+                  onClick: () => setQuery(''),
+                  'aria-label': t.clearSearch
+                }, h(Icon, { name: 'close' }))
+              ),
+
+              h('select', {
+                className: 'sort-select',
+                value: sortBy,
+                onChange: (e) => setSortBy(e.target.value),
+                'aria-label': t.sortLabel
+              },
+                SORTS.map(v => h('option', { key: v, value: v }, t.sorts[v]))
+              ),
+
+              h('button', {
+                type: 'button',
+                className: 'stock-toggle',
+                'aria-pressed': String(inStockOnly),
+                onClick: () => setInStockOnly(v => !v)
+              },
+                h('span', { className: 'stock-dot', 'aria-hidden': 'true' }),
+                t.inStock
+              )
+            ),
+
+            h('div', { className: 'toolbar-bottom' },
+              h('div', { className: 'cat-tabs-scroll' },
+                h('div', { className: 'cat-tabs', role: 'group', 'aria-label': t.catGroup },
+                  getCategories(lang).map(cat =>
+                    h('button', {
+                      key: cat.slug,
+                      type: 'button',
+                      'aria-pressed': String(category === cat.slug),
+                      className: 'pill' + (category === cat.slug ? ' active' : ''),
+                      onClick: () => setCategory(cat.slug)
+                    },
+                      cat.label,
+                      allCounts && h('span', { className: 'pill-count tabular' }, categoryCounts[cat.slug] || 0)
+                    )
+                  )
+                )
+              ),
+
+              h('p', { className: 'result-summary tabular', 'aria-live': 'polite' },
+                status === 'loading'
+                  ? t.summaryLoading
+                  : status === 'error'
+                    ? t.summaryError
+                    : refreshing ? t.summaryRefresh : t.summary(filteredProducts.length, totalCount)
+              )
+            )
+          )
+        ),
+
+        // Area Produk (Loading / Error / Empty / Ready)
+        h('section', { ref: catalogRef, className: 'wrap catalog-section', 'aria-label': t.catalogLabel, 'aria-busy': String(status === 'loading' || refreshing) },
+          showNotice && h('div', { className: 'notice-strip', role: 'status' },
+            h(Icon, { name: 'info' }),
+            h('p', null, noticeText),
+            h('button', { type: 'button', className: 'notice-reset', onClick: backToNormal }, t.backNormal)
+          ),
+
+          status === 'loading' && h(SkeletonGrid, { label: t.skeletonLabel }),
+
+          status === 'error' && h('div', { className: 'state-card', role: 'alert' },
+            h('img', { className: 'state-art', src: './assets/layer-duck-helper.png', alt: t.errorArt, width: 172, height: 172 }),
+            h('h2', null, t.errorTitle),
+            h('p', null, (errorMsg + t.errorHint).trim()),
+            h('div', { className: 'state-actions' },
+              h('button', {
+                type: 'button',
+                className: 'btn btn-primary',
+                onClick: () => setReloadTick(t => t + 1)
+              }, h(Icon, { name: 'refresh' }), t.retry),
+              simulasi && h('button', { type: 'button', className: 'btn btn-ghost', onClick: backToNormal }, t.normalView)
+            )
+          ),
+
+          status === 'ready' && filteredProducts.length === 0 && h('div', { className: 'state-card' },
+            h('img', { className: 'state-art', src: './assets/layer-duck-helper.png', alt: t.emptyArt, width: 172, height: 172 }),
+            h('h2', null, products.length || hasFilters ? t.emptyTitleMatch : t.emptyTitleNone),
+            h('p', null, emptyMessage()),
+            h('div', { className: 'state-actions' },
+              products.length || hasFilters
+                ? h('button', { type: 'button', className: 'btn btn-primary', onClick: resetFilters }, t.resetFilters)
+                : h('button', { type: 'button', className: 'btn btn-primary', onClick: backToNormal }, h(Icon, { name: 'refresh' }), t.retry)
+            )
+          ),
+
+          status === 'ready' && filteredProducts.length > 0 && h('div', { className: 'product-grid' + (entering ? ' is-entering' : '') + (refreshing ? ' is-refreshing' : '') },
+            filteredProducts.map((product, idx) => {
+              const outOfStock = product.stock <= 0;
+              const lowStock = product.stock > 0 && product.stock <= 5;
+              return h('article', { key: product.id, className: 'product-card' + (outOfStock ? ' is-out' : ''), style: { '--i': Math.min(idx, 8) } },
+                h('div', {
+                  className: 'card-media',
+                  onClick: (e) => openProduct(product, e)
+                },
+                  h(SafeImg, { key: product.thumbnail || 'none', src: product.thumbnail, alt: product.title, loading: idx < 6 ? 'eager' : 'lazy' }),
+                  h('div', { className: 'card-badges' },
+                    h('span', { className: 'badge badge-cat' }, categoryLabel(product.category, lang)),
+                    outOfStock
+                      ? h('span', { className: 'badge badge-out' }, t.outOfStock)
+                      : lowStock
+                        ? h('span', { className: 'badge badge-low tabular' }, t.low(product.stock))
+                        : null
+                  )
+                ),
+
+                h('div', { className: 'card-body' },
+                  h('div', { className: 'card-meta-row' },
+                    h('span', null, product.brand || t.brandFallback),
+                    h('span', { className: 'rating tabular', 'aria-label': t.ratingAria(product.rating) },
+                      h(Icon, { name: 'star' }),
+                      t.rating(Number(product.rating))
+                    )
+                  ),
+
+                  h('h3', {
+                    className: 'card-title',
+                    onClick: (e) => openProduct(product, e)
+                  }, product.title),
+
+                  h('p', { className: 'card-desc' }, product.description),
+
+                  h('div', { className: 'card-footer' },
+                    h('div', { className: 'price-row' },
+                      h('span', { className: 'price tabular' }, toIdr(product.price)),
+                      h('span', { className: 'stock-label tabular' + (outOfStock ? ' out' : '') },
+                        outOfStock ? t.soldOut : t.stockN(product.stock)
+                      )
+                    ),
+
+                    h('div', { className: 'card-actions' },
+                      outOfStock
+                        ? h('button', { type: 'button', className: 'btn btn-primary', disabled: true }, t.outOfStock)
+                        : h('a', {
+                            className: 'btn btn-primary',
+                            href: buildWhatsAppUrl(product, 1, lang),
+                            target: '_blank',
+                            rel: 'noopener noreferrer',
+                            'aria-label': t.orderAria(product.title)
+                          }, h(Icon, { name: 'wa' }), t.orderWa),
+
+                      h('button', {
+                        type: 'button',
+                        className: 'btn btn-ghost',
+                        onClick: (e) => openProduct(product, e),
+                        'aria-label': t.detailAria(product.title)
+                      }, h(Icon, { name: 'eye' }))
+                    )
+                  )
+                )
+              );
+            })
+          )
+        )
+      ),
+
+      // Footer
+      h('footer', { className: 'site-footer' },
+        h('div', { className: 'wrap footer-inner' },
+          h('span', null, t.footer),
+          h('div', { className: 'footer-links' },
+            h('a', { href: PORTFOLIO_SITE_URL }, t.footerBack),
+            h('a', { href: '#top' }, t.toTop)
+          )
+        )
+      ),
+
+      selectedProduct && h(ProductModal, {
+        product: selectedProduct,
+        onClose: closeProduct,
+        onCopyLink: handleCopyLink,
+        returnFocus: returnFocusRef,
+        lang,
+        t
+      }),
+
+      toast && h('div', { className: 'toast', role: 'status', 'aria-live': 'polite' }, toast)
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById('root')).render(h(App));
+})();
+</script>
+</body>
+</html>

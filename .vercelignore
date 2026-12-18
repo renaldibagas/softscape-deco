@@ -1,0 +1,5 @@
+.agents/
+skills-lock.json
+test-softscape-api.mjs
+.git/
+.env*.local
